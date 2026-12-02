@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MindIE SD — Redirecting…</title>
+    <script>
+      // Redirect direct subpath hits cleanly into hash route for GitHub Pages
+      var loc = window.location;
+      var segments = loc.pathname.split('/').filter(Boolean);
+      var blogIdx = segments.indexOf('blog');
+      if (blogIdx !== -1) {
+        var base = '/' + segments.slice(0, blogIdx).join('/') + (blogIdx > 0 ? '/' : '');
+        var tail = segments.slice(blogIdx).join('/');
+        loc.replace(loc.origin + base + '#/' + tail);
+      } else {
+        loc.replace('./');
+      }
+    </script>
+  </head>
+  <body style="background:#050506;color:#ececea;font-family:monospace;padding:2rem;">
+    Redirecting to MindIE SD…
+  </body>
+</html>
