@@ -484,6 +484,14 @@ export const PAPERS: PaperEntry[] = [
 
 export const NEWS_TIMELINE: { date: string; tag: string; text: BiText }[] = [
   {
+    date: '2026.12',
+    tag: 'PYPI · FLASHGEN',
+    text: {
+      en: 'MindIE SD v3.3.2 live on PyPI; MiniMax-H3 (33B) × FlashGen 4-step online LoRA runtime serving integrated via vLLM-Omni 0.28.0.',
+      zh: 'MindIE SD v3.3.2 登陆 PyPI；同步支持基于 vLLM-Omni 0.28.0 的 MiniMax-H3 (33B) × FlashGen 4 步在线 LoRA 免合并推理。',
+    },
+  },
+  {
     date: '2026.10',
     tag: 'RELEASE',
     text: {
@@ -564,8 +572,13 @@ export const COMPOSER_PROFILES = [
   { id: 'quant', label: { en: 'Quantized (INT8 / MXFP4)', zh: '极低比特量化' } },
 ];
 
-export function buildComposerRecipe(modelId: string, hwId: string, profileId: string): ComposerRecipe {
-  const ver = `v${RELEASE_CONFIG.version}`;
+export function buildComposerRecipe(
+  modelId: string,
+  hwId: string,
+  profileId: string,
+  versionOverride?: string
+): ComposerRecipe {
+  const ver = `v${versionOverride || RELEASE_CONFIG.version}`;
   const is950 = hwId === '950';
   const hwName =
     hwId === 'a2' ? 'Atlas 800I A2' : hwId === 'a3' ? 'Atlas 800I A3 SuperNode' : 'Ascend 950PR/950DT';

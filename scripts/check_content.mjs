@@ -37,7 +37,8 @@ const REQUIRED_FIELDS = [
 ];
 
 const WARN_ASSET_BYTES = 2.5 * 1024 * 1024; // 2.5 MB
-const MAX_ASSET_BYTES = 8 * 1024 * 1024; // 8 MB hard limit for git repo hygiene
+const MAX_ASSET_BYTES = 8 * 1024 * 1024; // 8 MB hard limit for images/GIFs
+const MAX_VIDEO_BYTES = 16 * 1024 * 1024; // 16 MB limit for local MP4 preview assets
 
 const errors = [];
 const warnings = [];
@@ -158,13 +159,15 @@ if (fs.existsSync(ASSETS_DIR)) {
     const full = path.join(ASSETS_DIR, name);
     const stat = fs.statSync(full);
     if (!stat.isFile()) continue;
-    if (stat.size > MAX_ASSET_BYTES) {
+    const isVideo = /\.(mp4|webm)$/i.test(name);
+    const hardLimit = isVideo ? MAX_VIDEO_BYTES : MAX_ASSET_BYTES;
+    if (stat.size > hardLimit) {
       errors.push(
-        `[assets/${name}] File size ${(stat.size / 1024 / 1024).toFixed(2)} MB exceeds 8 MB repo limit. Host large videos via GitHub Releases.`
+        `[assets/${name}] File size ${(stat.size / 1024 / 1024).toFixed(2)} MB exceeds ${(hardLimit / 1024 / 1024).toFixed(0)} MB limit. Host large videos via GitHub Releases.`
       );
     } else if (stat.size > WARN_ASSET_BYTES) {
       warnings.push(
-        `[assets/${name}] Large asset (${(stat.size / 1024 / 1024).toFixed(2)} MB). Consider compressing or hosting MP4 via GitHub Releases.`
+        `[assets/${name}] Large asset (${(stat.size / 1024 / 1024).toFixed(2)} MB). Consider compressing or hosting MP4 via GitHub Releases before pushing.`
       );
     }
   }

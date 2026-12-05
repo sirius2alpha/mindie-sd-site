@@ -32,10 +32,12 @@ Standalone showcase website and Markdown engineering blog for **MindIE SD** (Min
     │   ├── _TEMPLATE.md           # Copy-ready blog template (ignored by bundler)
     │   └── *.md                   # Published blog posts (auto-discovered via Vite glob)
     ├── data/
-    │   ├── releaseConfig.ts       # ★ Single source of truth for version & stack metadata
-    │   ├── siteData.ts            # Papers/BibTeX, benchmarks, news, CLI composer recipes
+    │   ├── releaseConfig.ts       # ★ Fallback version & stack metadata (navbar auto-syncs live PyPI)
+    │   ├── showcaseConfig.ts      # ★ MiniMax-H3 comparison videos, 33B benchmarks & FlashGen links
+    │   ├── siteData.ts            # Papers/BibTeX, news, CLI composer recipes
     │   └── models.ts              # 31+ supported models matrix
-    ├── components/                # React UI sections
+    ├── utils/usePypiVersion.ts    # Live PyPI latest version hook linking to pypi.org/project/mindiesd/
+    ├── components/                # React UI sections (including standalone FlashGenPromo.tsx)
     └── styles/theme.css           # Design system (Dark/Light, responsive)
 ```
 
@@ -71,7 +73,8 @@ No React or TypeScript edits are required. Contributors without local Node.js ca
 
 Reference upstream [`Ascend/MindIE-SD`](https://gitcode.com/Ascend/MindIE-SD) (`docs/zh/release_note.md`, `docs/zh/features/supported_matrix.md`, `README.md`, `examples/`) and update in a single PR:
 
-1. **Bump Single-Source Version Metadata**: Update `src/data/releaseConfig.ts` (`version`, `shortVersion`, `releaseDate`, `cannVersion`, `torchNpuVersion`, `mindClusterVersion`) and `package.json`.
+1. **Bump Fallback Version Metadata**: Update `src/data/releaseConfig.ts` (`version`, `shortVersion`, `releaseDate`, `cannVersion`, `torchNpuVersion`, `mindClusterVersion`) and `package.json`. The top-left navbar pill, Hero badge, Footer, and CLI snippets automatically live-fetch the latest release from PyPI (`src/utils/usePypiVersion.ts`) and link directly to `https://pypi.org/project/mindiesd/`, falling back to `releaseConfig.ts` offline.
+2. **Update Flagship Comparison Video & Benchmarks**: Update `src/data/showcaseConfig.ts` (`SHOWCASE_MEDIA.baselineVideoUrl` / `optimizedVideoUrl` for the split-screen MiniMax-H3 video slider, and `MINIMAX_H3_BENCHMARKS`). The standalone sister-repo card lives in `src/components/FlashGenPromo.tsx`.
 2. **Sync Model & Hardware Matrix**: Update `src/data/models.ts` (keep top 8 flagship models first).
 3. **Update Papers, News, Benchmarks & Recipes**: Update `NEWS_TIMELINE`, `PAPERS`, benchmark datasets, and `buildComposerRecipe()` in `src/data/siteData.ts`.
 4. **Update Hero KPIs & Bento Highlights (When Headline Metrics Change)**: Update `src/components/HomePage.tsx` and `src/components/TechBento.tsx`.

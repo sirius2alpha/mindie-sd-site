@@ -1,33 +1,20 @@
 import React, { useState } from 'react';
-import { RefreshCw } from 'lucide-react';
-import { Lang, t, WAN_CACHE_DEMOS, WAN_MULTI_NPU_BENCHMARKS } from '../data/siteData';
-import { Reveal, SurfaceCard } from './TechEffects';
+import { MINIMAX_H3_BENCHMARKS } from '../data/showcaseConfig';
+import { Lang } from '../data/siteData';
+import { Reveal } from './TechEffects';
 
 interface BenchmarksSectionProps {
   lang: Lang;
 }
 
-const KEY_ROW_IDS = new Set([
-  'base-1',
-  '2-tp',
-  '2-ulysses',
-  '4-tp',
-  '4-cfg-ulysses',
-  '8-tp',
-  '8-ulysses',
-  '8-cfg-ulysses',
-]);
-
 export const BenchmarksSection: React.FC<BenchmarksSectionProps> = ({ lang }) => {
-  const [view, setView] = useState<'scaling' | 'fidelity'>('scaling');
-  const [showAll, setShowAll] = useState(false);
-  const [syncEpoch, setSyncEpoch] = useState(0);
+  const [filter, setFilter] = useState<'all' | '5s' | '15s'>('all');
 
-  const visibleRows = showAll
-    ? WAN_MULTI_NPU_BENCHMARKS
-    : WAN_MULTI_NPU_BENCHMARKS.filter((r) => KEY_ROW_IDS.has(r.id));
-
-  const maxSpeedup = 11.26;
+  const rows = MINIMAX_H3_BENCHMARKS.filter((row) => {
+    if (filter === '5s') return row.duration.startsWith('5s');
+    if (filter === '15s') return row.duration.startsWith('15s');
+    return true;
+  });
 
   return (
     <section id="benchmarks" className="msd-chapter msd-chapter-band">
@@ -48,179 +35,117 @@ export const BenchmarksSection: React.FC<BenchmarksSectionProps> = ({ lang }) =>
                 {lang === 'en' ? 'Performance' : '实测基准'}
               </div>
               <h2 className="msd-h2">
-                {lang === 'en' ? (
-                  <>
-                    Wan2.1-T2V-14B Benchmarks{' '}
-                    <span className="msd-muted">860.2s → 76.4s on Atlas 800I A2</span>
-                  </>
-                ) : (
-                  <>
-                    Wan2.1-T2V-14B 端到端实测{' '}
-                    <span className="msd-muted">Atlas 800I A2 · 860.2s 降至 76.4s</span>
-                  </>
-                )}
+                {lang === 'en' ? 'End-to-End Benchmarks' : '端到端性能实测'}
               </h2>
+              <p className="msd-section-sub">
+                {lang === 'en'
+                  ? 'MiniMax-H3 (33B, 1344×768, 49 DiT steps) across Atlas 800I A3, Atlas 800I A2, and Ascend 950'
+                  : 'MiniMax-H3（33B，1344×768，49 步 DiT）在 Atlas 800I A3 / A2 与 Ascend 950 上的实测数据'}
+              </p>
             </div>
 
-            <div className="msd-segmented" role="tablist">
+            <div className="msd-segmented" role="tablist" aria-label="Filter MiniMax-H3 benchmarks by duration">
               <button
                 type="button"
                 role="tab"
-                aria-selected={view === 'scaling'}
-                className={`msd-seg-pill ${view === 'scaling' ? 'is-active' : ''}`}
-                onClick={() => setView('scaling')}
+                aria-selected={filter === 'all'}
+                className={`msd-seg-pill ${filter === 'all' ? 'is-active' : ''}`}
+                onClick={() => setFilter('all')}
               >
-                {lang === 'en' ? 'Multi-NPU Scaling' : '多卡并行扩展'}
+                {lang === 'en' ? 'All Specs' : '全部规格'}
               </button>
               <button
                 type="button"
                 role="tab"
-                aria-selected={view === 'fidelity'}
-                className={`msd-seg-pill ${view === 'fidelity' ? 'is-active' : ''}`}
-                onClick={() => setView('fidelity')}
+                aria-selected={filter === '5s'}
+                className={`msd-seg-pill ${filter === '5s' ? 'is-active' : ''}`}
+                onClick={() => setFilter('5s')}
               >
-                {lang === 'en' ? 'Visual Fidelity (1× A2)' : '画质保真对比'}
+                {lang === 'en' ? '5s (124 frames)' : '5s 短视频（124 帧）'}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === '15s'}
+                className={`msd-seg-pill ${filter === '15s' ? 'is-active' : ''}`}
+                onClick={() => setFilter('15s')}
+              >
+                {lang === 'en' ? '15s (362 frames)' : '15s 长视频（362 帧）'}
               </button>
             </div>
           </div>
         </Reveal>
 
-        {view === 'scaling' ? (
-          <Reveal delay={50}>
-            <SurfaceCard style={{ padding: '2rem' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  flexWrap: 'wrap',
-                  gap: '0.75rem',
-                  paddingBottom: '1.25rem',
-                  borderBottom: '1px solid var(--hairline)',
-                }}
-              >
-                <span style={{ fontSize: '0.84rem', color: 'var(--fg-muted)' }}>
-                  Wan2.1-T2V-14B · Atlas 800I A2 (64GB) · 832×480 · 50 steps
-                </span>
-                <button
-                  type="button"
-                  className="msd-icon-btn"
-                  onClick={() => setShowAll((v) => !v)}
-                >
-                  {showAll
-                    ? lang === 'en'
-                      ? 'Compact view'
-                      : '精简视图'
-                    : lang === 'en'
-                      ? 'All 13 configs'
-                      : '展开全部 13 组'}
-                </button>
-              </div>
-
-              <div className="msd-bench-list">
-                {visibleRows.map((row) => {
-                  const pct = Math.max(8, (row.speedupVsBase / maxSpeedup) * 100);
-                  const isBest = row.highlight === 'best';
-                  return (
-                    <div key={row.id} className="msd-bench-row">
-                      <div
-                        style={{
-                          fontSize: '0.86rem',
-                          fontWeight: isBest ? 650 : 500,
-                          color: isBest ? 'var(--fg-strong)' : 'var(--fg-secondary)',
-                        }}
-                      >
-                        {t(row.label, lang)}
+        <Reveal delay={50}>
+          <div className="msd-table-wrap">
+            <table className="msd-table msd-table-compact">
+              <thead>
+                <tr>
+                  <th style={{ whiteSpace: 'nowrap' }}>{lang === 'en' ? 'Ascend Platform' : '昇腾机型'}</th>
+                  <th style={{ whiteSpace: 'nowrap' }}>{lang === 'en' ? 'Task' : '任务类型'}</th>
+                  <th style={{ whiteSpace: 'nowrap' }}>{lang === 'en' ? 'Duration / Frames' : '时长与帧数'}</th>
+                  <th style={{ whiteSpace: 'nowrap' }}>{lang === 'en' ? 'Lossless E2E' : '无损 E2E'}</th>
+                  <th style={{ whiteSpace: 'nowrap' }}>{lang === 'en' ? 'Optimized E2E' : '有损优化 E2E'}</th>
+                  <th style={{ whiteSpace: 'nowrap' }}>{lang === 'en' ? 'Gain' : '加速比'}</th>
+                  <th style={{ whiteSpace: 'nowrap' }}>{lang === 'en' ? 'DiT Step / Peak Mem' : 'DiT 单步 / 峰值显存'}</th>
+                  <th style={{ whiteSpace: 'nowrap' }}>{lang === 'en' ? 'Active Stack' : '启用优化栈'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={`${row.hardware}-${row.task}-${row.duration}`}>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <div style={{ fontWeight: 600, color: 'var(--fg-strong)' }}>{row.hardware}</div>
+                      <div className="msd-mono" style={{ fontSize: '0.72rem', color: 'var(--fg-muted)' }}>
+                        {row.cards}
                       </div>
-
-                      <div className="msd-bar-track" style={{ height: '12px' }}>
-                        <div
-                          className={`msd-bar-fill ${isBest ? 'is-accent' : ''}`}
-                          style={{
-                            width: `${pct.toFixed(1)}%`,
-                            opacity: isBest ? 1 : row.highlight === 'highlight' ? 0.72 : 0.42,
-                          }}
-                        />
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <div style={{ color: 'var(--fg-strong)', fontWeight: 550 }}>
+                        {row.task.split(' · ')[0]}
                       </div>
-
-                      <div className="msd-mono" style={{ textAlign: 'right', fontSize: '0.84rem' }}>
-                        <span style={{ fontWeight: 650, color: isBest ? 'var(--accent-text)' : 'var(--fg-strong)' }}>
-                          {row.speedupVsBase.toFixed(2)}×
-                        </span>
-                        <span style={{ color: 'var(--fg-muted)', marginLeft: '0.5rem', fontSize: '0.76rem' }}>
-                          {row.latencySec.toFixed(1)}s
-                        </span>
+                      <div className="msd-mono" style={{ fontSize: '0.72rem', color: 'var(--fg-muted)' }}>
+                        {row.task.split(' · ')[1] || '1344×768'}
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </SurfaceCard>
-          </Reveal>
-        ) : (
-          <Reveal delay={50}>
-            <div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: '1.15rem',
-                }}
-              >
-                <span style={{ fontSize: '0.86rem', color: 'var(--fg-muted)' }}>
-                  {lang === 'en'
-                    ? 'Single-card AttentionCache progression on Wan2.1 (860.2s → 516.9s)'
-                    : 'Wan2.1 单卡 AttentionCache 四档画质保真对比（860.2s → 516.9s）'}
-                </span>
-                <button
-                  type="button"
-                  className="msd-icon-btn"
-                  onClick={() => setSyncEpoch((n) => n + 1)}
-                >
-                  <RefreshCw size={12} />
-                  <span>{lang === 'en' ? 'Sync replay' : '同步重播'}</span>
-                </button>
-              </div>
-
-              <div className="msd-demo-grid">
-                {WAN_CACHE_DEMOS.map((demo) => (
-                  <figure
-                    key={`${demo.id}-${syncEpoch}`}
-                    className={`msd-demo-card ${demo.featured ? 'is-featured' : ''}`}
-                  >
-                    <div className="msd-demo-media">
-                      <img
-                        src={`${demo.gif}?sync=${syncEpoch}`}
-                        alt={`${demo.tier} — ${demo.latency}`}
-                        loading="lazy"
-                      />
-                    </div>
-                    <figcaption className="msd-demo-meta">
-                      <div>
-                        <div style={{ fontSize: '0.72rem', color: 'var(--fg-muted)' }}>
-                          {demo.tier}
-                        </div>
-                        <div className="msd-mono" style={{ fontWeight: 650, color: 'var(--fg-strong)', marginTop: '0.1rem' }}>
-                          {demo.latency}
-                        </div>
-                      </div>
+                    </td>
+                    <td className="msd-mono" style={{ fontWeight: 600, color: 'var(--fg-strong)', whiteSpace: 'nowrap' }}>
+                      {row.duration}
+                    </td>
+                    <td className="msd-mono" style={{ color: 'var(--fg-muted)', whiteSpace: 'nowrap' }}>
+                      {row.losslessSec.toFixed(1)}s
+                    </td>
+                    <td className="msd-mono" style={{ fontWeight: 700, color: 'var(--fg-strong)', whiteSpace: 'nowrap' }}>
+                      {row.lossySec.toFixed(1)}s
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
                       <span
-                        className="msd-mono"
+                        className="msd-chip"
                         style={{
+                          background: row.speedup >= 1.75 ? 'var(--accent-tint)' : 'var(--bg-surface-2)',
+                          color: row.speedup >= 1.75 ? 'var(--accent-text)' : 'var(--fg-strong)',
                           fontWeight: 700,
-                          color: demo.featured ? 'var(--accent-text)' : 'var(--fg-secondary)',
                         }}
                       >
-                        {demo.speedup}
+                        {row.speedup.toFixed(2)}×
                       </span>
-                    </figcaption>
-                  </figure>
+                    </td>
+                    <td className="msd-mono" style={{ fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
+                      {row.ditStepLossy} · {row.peakMemGb}
+                    </td>
+                    <td className="msd-mono" style={{ fontSize: '0.73rem', color: 'var(--fg-muted)' }}>
+                      {row.configNote}
+                    </td>
+                  </tr>
                 ))}
-              </div>
-            </div>
-          </Reveal>
-        )}
+              </tbody>
+            </table>
+          </div>
+          <div style={{ marginTop: '0.85rem', fontSize: '0.78rem', color: 'var(--fg-muted)' }}>
+            {lang === 'en'
+              ? 'Source: MindIE SD examples/minimax-h3/infer.md (vLLM-Omni 0.28.0, 49 DiT steps, 1344×768).'
+              : '数据来源：MindIE SD examples/minimax-h3/infer.md（vLLM-Omni 0.28.0，49 步 DiT，1344×768）。'}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

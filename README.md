@@ -32,10 +32,12 @@
     │   ├── _TEMPLATE.md           # 博客投稿标准模板（下划线前缀，构建器自动忽略）
     │   └── *.md                   # 正式发布的 Markdown 博客（Vite 自动扫描注册）
     ├── data/
-    │   ├── releaseConfig.ts       # ★ 版本号与配套栈唯一真源（发新版先改此文件）
-    │   ├── siteData.ts            # 论文/BibTeX、实测基准、版本动态、启动命令配置
+    │   ├── releaseConfig.ts       # ★ 版本号兜底真源与配套栈版本（左上角徽章实时拉取 PyPI 最新版）
+    │   ├── showcaseConfig.ts      # ★ MiniMax-H3 对比视频配置、33B 实测基准与 Ascend/FlashGen 链接
+    │   ├── siteData.ts            # 论文/BibTeX、版本动态、启动命令配置
     │   └── models.ts              # 31+ 已适配模型支持矩阵
-    ├── components/                # React 页面与交互组件
+    ├── utils/usePypiVersion.ts    # 实时拉取 PyPI 最新版本号并自动链接至 pypi.org/project/mindiesd/
+    ├── components/                # React 页面与交互组件（含独立姐妹仓推荐卡 FlashGenPromo.tsx）
     └── styles/theme.css           # 全站样式系统（明暗主题与响应式布局）
 ```
 
@@ -85,7 +87,8 @@ npm run preview   # 本地预览构建后的静态产物 dist/
 
 每当 [`Ascend/MindIE-SD`](https://gitcode.com/Ascend/MindIE-SD) 发布新版本（对照主仓 `docs/zh/release_note.md`、`docs/zh/features/supported_matrix.md`、`README.md` 与 `examples/`），建议在**同一个 PR** 中按以下 6 步完成官网同步：
 
-1. **统一更新版本号真源**：修改 [`src/data/releaseConfig.ts`](src/data/releaseConfig.ts)（`version`、`shortVersion`、`releaseDate`、配套 `cannVersion` / `torchNpuVersion` / `mindClusterVersion`）并同步 `package.json` 中的 `version`。顶部导航、页脚、Hero 版本徽章、论文副标题与启动命令注释会自动联动更新。
+1. **统一更新版本号兜底真源**：修改 [`src/data/releaseConfig.ts`](src/data/releaseConfig.ts)（`version`、`shortVersion`、`releaseDate`、配套 `cannVersion` / `torchNpuVersion` / `mindClusterVersion`）并同步 `package.json` 中的 `version`。左上角导航栏、Hero 徽章、页脚与命令注释会通过 `src/utils/usePypiVersion.ts` 实时向 PyPI 拉取最新版本并直链 PyPI 页面；`releaseConfig.ts` 负责离线/首屏兜底与配套栈展示。
+2. **更新旗舰对比视频与实测表**：在 [`src/data/showcaseConfig.ts`](src/data/showcaseConfig.ts) 中替换 MiniMax-H3 左右滑动对比视频（`baselineVideoUrl` 与 `optimizedVideoUrl`，本地 `public/assets/*.mp4` 门禁上限 16 MB，可直走 GitHub Pages CDN 以保证 Safari/iOS 正常播放）及 `MINIMAX_H3_BENCHMARKS`。姐妹开源仓推荐卡位于 [`src/components/FlashGenPromo.tsx`](src/components/FlashGenPromo.tsx)。
 2. **同步模型与硬件支持矩阵**：更新 [`src/data/models.ts`](src/data/models.ts)，补充新适配的模型、框架与芯片列，把主推的 Top 8 旗舰模型排在最前（默认展示在折叠前）。
 3. **更新论文、里程碑、实测基准与启动命令**：在 [`src/data/siteData.ts`](src/data/siteData.ts) 中：
    - 向 `NEWS_TIMELINE` 顶部插入新版本动态；

@@ -30,6 +30,17 @@ const PARTNERS: PartnerItem[] = [
     ),
   },
   {
+    id: 'flashgen',
+    name: 'Ascend / FlashGen',
+    sub: 'Distillation Repo',
+    url: 'https://gitcode.com/Ascend/FlashGen',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+      </svg>
+    ),
+  },
+  {
     id: 'cache-dit',
     name: 'Cache-DiT',
     sub: 'Cross-Step Cache',
@@ -191,16 +202,13 @@ export const ModelsMatrix: React.FC<ModelsMatrixProps> = ({ lang }) => {
             <div>
               <div className="msd-eyebrow">{lang === 'en' ? 'Model Coverage' : '模型支持'}</div>
               <h2 className="msd-h2">
-                {lang === 'en' ? (
-                  <>
-                    Ecosystem &amp; Model Matrix <span className="msd-muted">31+ verified models</span>
-                  </>
-                ) : (
-                  <>
-                    生态集成与模型支持矩阵 <span className="msd-muted">已验证 31+ 扩散与多模态模型</span>
-                  </>
-                )}
+                {lang === 'en' ? 'Ecosystem & Model Matrix' : '生态集成与模型支持矩阵'}
               </h2>
+              <p className="msd-section-sub">
+                {lang === 'en'
+                  ? '31+ verified multimodal video, image, 3D, and audio diffusion models'
+                  : '已验证 31+ 主流视频、图像、3D 与音频扩散模型'}
+              </p>
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.65rem' }}>

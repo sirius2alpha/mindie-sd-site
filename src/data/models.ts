@@ -27,7 +27,7 @@ export const SUPPORTED_MODELS: SupportedModel[] = [
     sparse: true,
     quant: true,
     fusion: true,
-    highlight: 'T2VA / FL2VA / Ref2VA · 15s 2K',
+    highlight: 'FlashGen 4-Step · T2VA / FL2VA / Ref2VA',
     url: 'https://gitcode.com/Ascend/MindIE-SD/blob/dev/examples/minimax-h3/infer.md',
   },
   {

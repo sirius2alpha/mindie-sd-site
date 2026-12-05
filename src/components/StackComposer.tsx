@@ -8,6 +8,7 @@ import {
   Lang,
   t,
 } from '../data/siteData';
+import { usePypiVersion } from '../utils/usePypiVersion';
 import { Reveal } from './TechEffects';
 
 interface StackComposerProps {
@@ -30,10 +31,11 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
   const [hwId, setHwId] = useState('950');
   const [profileId, setProfileId] = useState('lossless');
   const [copied, setCopied] = useState(false);
+  const pypiVersion = usePypiVersion();
 
   const recipe = useMemo(
-    () => buildComposerRecipe(modelId, hwId, profileId),
-    [modelId, hwId, profileId]
+    () => buildComposerRecipe(modelId, hwId, profileId, pypiVersion),
+    [modelId, hwId, profileId, pypiVersion]
   );
 
   const handleCopy = async () => {
@@ -55,18 +57,13 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
               {lang === 'en' ? 'Quick Start' : '快速部署'}
             </div>
             <h2 className="msd-h2">
-              {lang === 'en' ? (
-                <>
-                  Deployment &amp; API Configurator{' '}
-                  <span className="msd-muted">Runnable commands by model and hardware</span>
-                </>
-              ) : (
-                <>
-                  模型部署与 API 配置{' '}
-                  <span className="msd-muted">按模型、昇腾机型与精度档位生成启动命令</span>
-                </>
-              )}
+              {lang === 'en' ? 'Deployment & API Configurator' : '模型部署与 API 配置'}
             </h2>
+            <p className="msd-section-sub">
+              {lang === 'en'
+                ? 'Runnable launch scripts & Python APIs by model, Ascend hardware, and precision tier'
+                : '按模型、昇腾机型与精度档位生成可直接运行的启动命令与代码'}
+            </p>
           </div>
         </Reveal>
 
@@ -124,13 +121,15 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
           {/* Single Unified Studio Code Window */}
           <div className="msd-code-window">
             <div className="msd-code-header">
-              <div style={{ display: 'inline-flex', alignItems: 'center', minWidth: 0 }}>
-                <span className="msd-window-dots" aria-hidden="true">
+              <div style={{ display: 'inline-flex', alignItems: 'center', minWidth: 0, flex: 1, overflow: 'hidden' }}>
+                <span className="msd-window-dots" aria-hidden="true" style={{ flexShrink: 0 }}>
                   <span />
                   <span />
                   <span />
                 </span>
-                <span>{recipe.filename}</span>
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {recipe.filename}
+                </span>
               </div>
 
               <button
@@ -140,6 +139,7 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.35rem',
+                  flexShrink: 0,
                   border: '1px solid rgba(255,255,255,0.14)',
                   background: 'rgba(255,255,255,0.06)',
                   color: '#f5f5f7',

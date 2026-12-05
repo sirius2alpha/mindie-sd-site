@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, ChevronRight, Copy, ExternalLink } from 'lucide-react';
-import { RELEASE_CONFIG } from '../data/releaseConfig';
 import { Lang, PAPERS } from '../data/siteData';
+import { usePypiVersion } from '../utils/usePypiVersion';
 import { Reveal, SurfaceCard } from './TechEffects';
 
 interface ResearchSectionProps {
@@ -10,21 +10,16 @@ interface ResearchSectionProps {
 }
 
 export const ResearchSection: React.FC<ResearchSectionProps> = ({ lang, onNavigate }) => {
-  const [bibTab, setBibTab] = useState<string>('mxattention');
-  const [copied, setCopied] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const pypiVersion = usePypiVersion();
 
-  const activeBibtex =
-    bibTab === 'all'
-      ? PAPERS.map((p) => p.bibtex).join('\n\n')
-      : PAPERS.find((p) => p.id === bibTab)?.bibtex || PAPERS[0].bibtex;
-
-  const handleCopyBib = async () => {
+  const handleCopyBib = async (id: string, bibtex: string) => {
     try {
-      await navigator.clipboard.writeText(activeBibtex);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(bibtex);
+      setCopiedId(id);
+      setTimeout(() => setCopiedId((curr) => (curr === id ? null : curr)), 1600);
     } catch {
-      setCopied(false);
+      setCopiedId(null);
     }
   };
 
@@ -35,18 +30,13 @@ export const ResearchSection: React.FC<ResearchSectionProps> = ({ lang, onNaviga
           <div style={{ maxWidth: '680px', marginBottom: '2.5rem' }}>
             <div className="msd-eyebrow">{lang === 'en' ? 'Research' : '学术研究'}</div>
             <h2 className="msd-h2">
-              {lang === 'en' ? (
-                <>
-                  Papers &amp; Technical Reports{' '}
-                  <span className="msd-muted">Implemented directly in MindIE SD {RELEASE_CONFIG.version}</span>
-                </>
-              ) : (
-                <>
-                  论文与技术报告{' '}
-                  <span className="msd-muted">对应算子与接口已合入 MindIE SD {RELEASE_CONFIG.version}</span>
-                </>
-              )}
+              {lang === 'en' ? 'Papers & Technical Reports' : '论文与技术报告'}
             </h2>
+            <p className="msd-section-sub">
+              {lang === 'en'
+                ? `Core algorithms implemented directly in MindIE SD v${pypiVersion}`
+                : `对应算子与接口已直接合入 MindIE SD v${pypiVersion}`}
+            </p>
           </div>
         </Reveal>
 
@@ -75,104 +65,90 @@ export const ResearchSection: React.FC<ResearchSectionProps> = ({ lang, onNaviga
                     ))}
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem', paddingTop: '0.9rem', borderTop: '1px solid var(--hairline)' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: '0.75rem',
+                      paddingTop: '0.9rem',
+                      borderTop: '1px solid var(--hairline)',
+                    }}
+                  >
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem' }}>
+                      <button
+                        type="button"
+                        className="msd-link-action"
+                        style={{ fontSize: '0.84rem', padding: 0 }}
+                        onClick={() => onNavigate(`#/blog/${paper.blogSlug}`)}
+                      >
+                        <span>{lang === 'en' ? 'Read digest' : '技术解读'}</span>
+                        <ChevronRight size={14} />
+                      </button>
+                      {paper.arxivUrl ? (
+                        <a
+                          href={paper.arxivUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.28rem',
+                            fontSize: '0.82rem',
+                            color: 'var(--fg-muted)',
+                          }}
+                        >
+                          <span>arXiv</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      ) : paper.pdfUrl ? (
+                        <a
+                          href={paper.pdfUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.28rem',
+                            fontSize: '0.82rem',
+                            color: 'var(--fg-muted)',
+                          }}
+                        >
+                          <span>PDF</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      ) : null}
+                    </div>
+
                     <button
                       type="button"
-                      className="msd-link-action"
-                      style={{ fontSize: '0.84rem', padding: 0 }}
-                      onClick={() => onNavigate(`#/blog/${paper.blogSlug}`)}
+                      onClick={() => handleCopyBib(paper.id, paper.bibtex)}
+                      title={lang === 'en' ? 'Copy BibTeX citation' : '复制 BibTeX 引用'}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.3rem',
+                        border: 'none',
+                        background: 'transparent',
+                        color: copiedId === paper.id ? 'var(--accent-text)' : 'var(--fg-dim)',
+                        fontSize: '0.76rem',
+                        padding: '0.15rem 0.25rem',
+                        cursor: 'pointer',
+                        transition: 'color 0.2s ease',
+                      }}
                     >
-                      <span>{lang === 'en' ? 'Read digest' : '技术解读'}</span>
-                      <ChevronRight size={14} />
+                      {copiedId === paper.id ? <Check size={12} /> : <Copy size={12} />}
+                      <span className="msd-mono">
+                        {copiedId === paper.id ? (lang === 'en' ? 'Copied' : '已复制') : 'BibTeX'}
+                      </span>
                     </button>
-                    {paper.arxivUrl && (
-                      <a
-                        href={paper.arxivUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.28rem',
-                          fontSize: '0.82rem',
-                          color: 'var(--fg-muted)',
-                        }}
-                      >
-                        <span>arXiv</span>
-                        <ExternalLink size={12} />
-                      </a>
-                    )}
                   </div>
                 </div>
               </SurfaceCard>
             </Reveal>
           ))}
         </div>
-
-        {/* Quiet Studio BibTeX Box */}
-        <Reveal delay={140}>
-          <div id="citation" className="msd-code-window" style={{ marginTop: '2rem' }}>
-            <div className="msd-code-header" style={{ flexWrap: 'wrap', gap: '0.65rem' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-                <span className="msd-window-dots" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </span>
-                <span style={{ color: '#f5f5f7', fontWeight: 600 }}>BibTeX</span>
-                {[
-                  { id: 'mxattention', label: 'MXAttention' },
-                  { id: 'rotateattention', label: 'RotateAttention' },
-                  { id: 'rainfusion2', label: 'RainFusion 2.0' },
-                  { id: 'all', label: 'All (3)' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      setBibTab(tab.id);
-                      setCopied(false);
-                    }}
-                    style={{
-                      border: 'none',
-                      background: bibTab === tab.id ? 'rgba(255,255,255,0.14)' : 'transparent',
-                      color: bibTab === tab.id ? '#ffffff' : '#86868b',
-                      borderRadius: '999px',
-                      padding: '0.2rem 0.65rem',
-                      fontSize: '0.72rem',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleCopyBib}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  border: '1px solid rgba(255,255,255,0.14)',
-                  background: 'rgba(255,255,255,0.06)',
-                  color: '#f5f5f7',
-                  borderRadius: '999px',
-                  padding: '0.24rem 0.72rem',
-                  fontSize: '0.73rem',
-                  cursor: 'pointer',
-                }}
-              >
-                {copied ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copied ? (lang === 'en' ? 'Copied' : '已复制') : lang === 'en' ? 'Copy BibTeX' : '复制 BibTeX'}</span>
-              </button>
-            </div>
-            <pre className="msd-code-pre" style={{ maxHeight: '290px', paddingBottom: '1.6rem', overflowY: 'auto' }}>
-              {activeBibtex}
-            </pre>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

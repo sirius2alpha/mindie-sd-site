@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
-import { RELEASE_CONFIG } from '../data/releaseConfig';
+import { ArrowUpRight, ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
 import { Lang, REPO_LINKS } from '../data/siteData';
+import { usePypiVersion } from '../utils/usePypiVersion';
 
 interface NavbarProps {
   route: string;
@@ -24,6 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pypiVersion = usePypiVersion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -55,32 +56,44 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className={`msd-header ${scrolled || mobileOpen ? 'is-scrolled' : ''}`}>
       <div className="msd-wrap msd-header-inner">
-        <a
-          className="msd-brand"
-          href="#/"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLink('#/');
-          }}
-        >
-          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
-            <rect
-              x="1"
-              y="1"
-              width="30"
-              height="30"
-              rx="8"
-              fill={theme === 'dark' ? '#1C1C1F' : '#1D1D1F'}
-            />
-            <path
-              d="M6.4 23.2V8.8H10l4.2 6.7 4.2-6.7H22v14.4h-3.3v-8.4l-4.5 7.1-4.5-7.1v8.4H6.4z"
-              fill="#E0242A"
-            />
-            <rect x="23.4" y="8.6" width="3.2" height="3.2" rx="0.6" fill="#FF453A" />
-          </svg>
-          <span>MindIE SD</span>
-          <span className="msd-brand-ver">{RELEASE_CONFIG.shortVersion}</span>
-        </a>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
+          <a
+            className="msd-brand"
+            href="#/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLink('#/');
+            }}
+          >
+            <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+              <rect
+                x="1"
+                y="1"
+                width="30"
+                height="30"
+                rx="8"
+                fill={theme === 'dark' ? '#1C1C1F' : '#1D1D1F'}
+              />
+              <path
+                d="M6.4 23.2V8.8H10l4.2 6.7 4.2-6.7H22v14.4h-3.3v-8.4l-4.5 7.1-4.5-7.1v8.4H6.4z"
+                fill="#E0242A"
+              />
+              <rect x="23.4" y="8.6" width="3.2" height="3.2" rx="0.6" fill="#FF453A" />
+            </svg>
+            <span>MindIE SD</span>
+          </a>
+
+          <a
+            className="msd-pypi-pill msd-mono"
+            href={REPO_LINKS.pypi}
+            target="_blank"
+            rel="noreferrer"
+            title={lang === 'en' ? `Latest release on PyPI (v${pypiVersion})` : `查看 PyPI 最新版本 (v${pypiVersion})`}
+          >
+            <span>v{pypiVersion}</span>
+            <ArrowUpRight size={11} />
+          </a>
+        </div>
 
         <nav className="msd-nav" aria-label="Main navigation">
           {navItems.map((item) => {

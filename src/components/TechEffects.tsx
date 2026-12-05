@@ -108,21 +108,54 @@ export const Reveal: React.FC<RevealProps> = ({ children, delay = 0, className =
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (!('IntersectionObserver' in window)) {
+
+    const checkInView = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      // Reveal if in/near viewport OR already scrolled past above viewport
+      return rect.top <= vh + 160;
+    };
+
+    if (checkInView() || !('IntersectionObserver' in window)) {
       setVisible(true);
       return;
     }
-    const io = new IntersectionObserver(
+
+    let done = false;
+    let io: IntersectionObserver | null = null;
+
+    const cleanup = () => {
+      io?.disconnect();
+      window.removeEventListener('scroll', onCheck);
+      window.removeEventListener('resize', onCheck);
+      window.removeEventListener('mindiesd:reveal-check', onCheck);
+    };
+
+    const revealNow = () => {
+      if (done) return;
+      done = true;
+      setVisible(true);
+      cleanup();
+    };
+
+    const onCheck = () => {
+      if (checkInView()) revealNow();
+    };
+
+    io = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          io.disconnect();
+        if (entries.some((e) => e.isIntersecting) || checkInView()) {
+          revealNow();
         }
       },
-      { threshold: 0.01, rootMargin: '140px 0px 140px 0px' }
+      { threshold: 0.01, rootMargin: '160px 0px 160px 0px' }
     );
+
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener('scroll', onCheck, { passive: true });
+    window.addEventListener('resize', onCheck, { passive: true });
+    window.addEventListener('mindiesd:reveal-check', onCheck);
+    return cleanup;
   }, []);
 
   return (

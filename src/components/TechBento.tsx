@@ -29,18 +29,13 @@ export const TechBento: React.FC<TechBentoProps> = ({ lang, onNavigate }) => {
               {lang === 'en' ? 'Architecture' : '技术架构'}
             </div>
             <h2 className="msd-h2">
-              {lang === 'en' ? (
-                <>
-                  Core Acceleration Stack{' '}
-                  <span className="msd-muted">Kernels, quant, sparsity, and parallelism</span>
-                </>
-              ) : (
-                <>
-                  核心加速能力{' '}
-                  <span className="msd-muted">算子、量化、稀疏、图编译与多卡并行</span>
-                </>
-              )}
+              {lang === 'en' ? 'Core Acceleration Stack' : '核心加速能力'}
             </h2>
+            <p className="msd-section-sub">
+              {lang === 'en'
+                ? 'Kernels, quantization, block sparsity, graph compilation, and multi-NPU parallelism.'
+                : '算子融合、极低比特量化、空时块稀疏、分段图编译与多卡并行'}
+            </p>
           </div>
         </Reveal>
 
@@ -62,17 +57,12 @@ export const TechBento: React.FC<TechBentoProps> = ({ lang, onNavigate }) => {
                     11.26×
                   </div>
                   <p className="msd-bento-statement">
-                    {lang === 'en' ? (
-                      <>
-                        860.2s down to 76.4s.{' '}
-                        <span className="msd-muted">CFG × Ulysses with dual-stream overlap.</span>
-                      </>
-                    ) : (
-                      <>
-                        860.2s 降至 76.4s{' '}
-                        <span className="msd-muted">CFG × Ulysses 混合并行与双流掩盖</span>
-                      </>
-                    )}
+                    {lang === 'en' ? '860.2s down to 76.4s' : '860.2s 降至 76.4s'}
+                  </p>
+                  <p className="msd-bento-desc">
+                    {lang === 'en'
+                      ? 'CFG × Ulysses hybrid parallelism with dual-stream overlap.'
+                      : 'CFG × Ulysses 混合并行与双流通算掩盖'}
                   </p>
                 </div>
 
@@ -124,17 +114,10 @@ export const TechBento: React.FC<TechBentoProps> = ({ lang, onNavigate }) => {
                   7.25
                 </div>
                 <p className="msd-bento-statement" style={{ fontSize: '1.18rem' }}>
-                  {lang === 'en' ? (
-                    <>
-                      Data-free MXFP4.{' '}
-                      <span className="msd-muted">≥95% VBench gap closed.</span>
-                    </>
-                  ) : (
-                    <>
-                      免校准 MXFP4 量化{' '}
-                      <span className="msd-muted">弥合 ≥95% VBench 差距</span>
-                    </>
-                  )}
+                  {lang === 'en' ? 'Data-free MXFP4' : '免校准 MXFP4 量化'}
+                </p>
+                <p className="msd-bento-desc">
+                  {lang === 'en' ? '≥95% VBench gap closed.' : '弥合 ≥95% VBench 质量差距'}
                 </p>
               </div>
 
@@ -168,17 +151,10 @@ export const TechBento: React.FC<TechBentoProps> = ({ lang, onNavigate }) => {
                   80%
                 </div>
                 <p className="msd-bento-statement" style={{ fontSize: '1.18rem' }}>
-                  {lang === 'en' ? (
-                    <>
-                      Block-sparse FA.{' '}
-                      <span className="msd-muted">1.5–1.8× lossless speedup.</span>
-                    </>
-                  ) : (
-                    <>
-                      空时块稀疏注意力{' '}
-                      <span className="msd-muted">1.5–1.8× 近无损加速</span>
-                    </>
-                  )}
+                  {lang === 'en' ? 'Block-sparse FA' : '空时块稀疏注意力'}
+                </p>
+                <p className="msd-bento-desc">
+                  {lang === 'en' ? '1.5–1.8× lossless video speedup.' : '1.5–1.8× 近无损视频加速'}
                 </p>
               </div>
 
@@ -209,21 +185,12 @@ export const TechBento: React.FC<TechBentoProps> = ({ lang, onNavigate }) => {
                   {lang === 'en' ? 'Compiler, Thermal & Agent Automation' : '图编译、功耗治理与 Agent 闭环'}
                 </div>
                 <p className="msd-bento-statement" style={{ marginTop: '0.55rem' }}>
-                  {lang === 'en' ? (
-                    <>
-                      Breakable ACLGraph.{' '}
-                      <span className="msd-muted">
-                        Safe CFG replay, FA_Power_Cap thermal control, and 24 optimization skills.
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      Breakable ACLGraph 分段捕获{' '}
-                      <span className="msd-muted">
-                        安全 CFG 输出克隆、FA_Power_Cap 防降频与 24 项自动优化 Agent Skills
-                      </span>
-                    </>
-                  )}
+                  {lang === 'en' ? 'Breakable ACLGraph' : 'Breakable ACLGraph 分段捕获'}
+                </p>
+                <p className="msd-bento-desc">
+                  {lang === 'en'
+                    ? 'Safe CFG replay, FA_Power_Cap thermal control, and 24 optimization skills.'
+                    : '安全 CFG 输出克隆、FA_Power_Cap 防降频与 24 项自动优化 Agent Skills'}
                 </p>
               </div>
 

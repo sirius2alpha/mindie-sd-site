@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Check, ChevronRight, Copy, Terminal } from 'lucide-react';
-import { RELEASE_CONFIG } from '../data/releaseConfig';
-import { Lang } from '../data/siteData';
+import { ArrowUpRight, Check, ChevronRight, Copy, Terminal } from 'lucide-react';
+import { Lang, REPO_LINKS } from '../data/siteData';
 import { BlogPost } from '../utils/blogLoader';
+import { usePypiVersion } from '../utils/usePypiVersion';
 import { BenchmarksSection } from './BenchmarksSection';
-import { CompareSlider } from './CompareSlider';
+import { FlashGenPromo } from './FlashGenPromo';
 import { ModelsMatrix } from './ModelsMatrix';
 import { ResearchSection } from './ResearchSection';
+import { ShowcaseWindow } from './ShowcaseWindow';
 import { StackComposer } from './StackComposer';
 import { TechBento } from './TechBento';
 import { CountUp, Reveal, ScrollScaleStage, SurfaceCard } from './TechEffects';
@@ -19,6 +20,7 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({ posts, lang, onNavigate }) => {
   const [pipCopied, setPipCopied] = useState(false);
+  const pypiVersion = usePypiVersion();
 
   const handleCopyPip = async () => {
     try {
@@ -35,15 +37,22 @@ export const HomePage: React.FC<HomePageProps> = ({ posts, lang, onNavigate }) =
   return (
     <main>
       {/* ====================================================================
-          CHAPTER 01 / HERO + PRO BEZEL COMPARE STAGE + GLASS KPI DECK
+          CHAPTER 01 / HERO -> BIG KPI NUMBERS FIRST -> MINIMAX-H3 × FLASHGEN WINDOW
          ==================================================================== */}
       <section id="home" className="msd-hero">
         <div className="msd-wrap">
           <div className="msd-hero-header">
-            <div className="msd-hero-badge">
+            <a
+              className="msd-hero-badge"
+              href={REPO_LINKS.pypi}
+              target="_blank"
+              rel="noreferrer"
+              title={lang === 'en' ? 'View latest release on PyPI' : '前往 PyPI 查看最新版本'}
+            >
               <span className="msd-hero-badge-dot" />
-              <span>MINDIE SD v{RELEASE_CONFIG.version} · ASCEND NPU</span>
-            </div>
+              <span>PYPI LATEST · MINDIE SD v{pypiVersion}</span>
+              <ArrowUpRight size={12} />
+            </a>
 
             <h1 className="msd-h1 msd-h1-metal">
               {lang === 'en' ? (
@@ -63,8 +72,8 @@ export const HomePage: React.FC<HomePageProps> = ({ posts, lang, onNavigate }) =
 
             <p className="msd-subhead">
               {lang === 'en'
-                ? '17+ AscendC/Triton kernels, data-free MXFP4/INT4 attention, RainFusion 80% block sparsity, Breakable ACLGraph, and USP parallelism — ready for vLLM-Omni, Cache-DiT, and LightX2V.'
-                : '面向视频、图像与 3D 生成模型：内置 17+ AscendC/Triton 自研算子、免校准 MXFP4/INT4 量化、RainFusion 块稀疏、Breakable ACLGraph 图编译与 USP 并行，支持 vLLM-Omni、Cache-DiT 与 LightX2V 接入。'}
+                ? 'An open-source multimodal diffusion inference engine for Huawei Ascend NPUs — uniting low-bit quantization, sparse attention, graph compilation, and multi-NPU parallelism across mainstream serving frameworks.'
+                : '面向华为昇腾 NPU 的开源多模态推理加速套件，提供极低比特量化、稀疏注意力、图编译与多卡并行等全栈能力，支持无缝接入主流扩散与视频生成框架。'}
             </p>
 
             <div className="msd-hero-actions">
@@ -84,12 +93,11 @@ export const HomePage: React.FC<HomePageProps> = ({ posts, lang, onNavigate }) =
                 <span>{lang === 'en' ? 'Engineering Blog' : '技术博客'}</span>
                 <ChevronRight size={17} />
               </button>
-            </div>
 
-            <div>
               <button
                 type="button"
                 className="msd-install-pill"
+                style={{ marginTop: 0 }}
                 onClick={handleCopyPip}
                 title="Copy install command"
               >
@@ -100,99 +108,103 @@ export const HomePage: React.FC<HomePageProps> = ({ posts, lang, onNavigate }) =
             </div>
           </div>
 
-          {/* Scroll-Linked Pro Display Bezel Compare Stage */}
-          <ScrollScaleStage>
-            <CompareSlider lang={lang} />
-          </ScrollScaleStage>
-
-          {/* Sculpted Liquid-Glass Telemetry Deck */}
-          <Reveal>
-            <div className="msd-metric-row">
-              {/* Card 1: Hero Speedup */}
-              <div className="msd-metric-card is-hero">
-                <div>
-                  <div className="msd-metric-tag" style={{ color: 'var(--accent-text)' }}>
-                    WAN2.1 · 8× ATLAS A2
-                  </div>
-                  <div className="msd-metric-num is-accent">
-                    <CountUp to={11.26} decimals={2} suffix="×" />
-                  </div>
-                  <div className="msd-metric-label">
-                    {lang === 'en' ? 'End-to-end video speedup' : 'Wan2.1 八卡端到端加速'}
-                  </div>
+          {/* BIG NUMBERS FIRST (Immediately Above the Fold) */}
+          <div className="msd-metric-row msd-metric-row-top">
+            {/* Card 1: Wan2.1 8-NPU Hero Speedup */}
+            <div className="msd-metric-card is-hero">
+              <div>
+                <div className="msd-metric-tag" style={{ color: 'var(--accent-text)' }}>
+                  WAN2.1 · 8× ATLAS A2
                 </div>
-                <div className="msd-metric-foot">
-                  <div className="msd-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>
-                    <span>860.2s → 76.4s</span>
-                    <span style={{ color: 'var(--accent-text)', fontWeight: 600 }}>-91.1%</span>
-                  </div>
-                  <div className="msd-mini-gauge">
-                    <div className="msd-mini-gauge-fill" style={{ width: '91.1%' }} />
-                  </div>
+                <div className="msd-metric-num is-accent">
+                  <CountUp to={11.26} decimals={2} suffix="×" />
+                </div>
+                <div className="msd-metric-label">
+                  {lang === 'en' ? 'End-to-end video speedup' : 'Wan2.1 八卡端到端加速'}
                 </div>
               </div>
-
-              {/* Card 2: RainFusion Sparsity */}
-              <div className="msd-metric-card">
-                <div>
-                  <div className="msd-metric-tag">RAINFUSION 2.0 / RF_V3</div>
-                  <div className="msd-metric-num">
-                    <CountUp to={80} suffix="%" />
-                  </div>
-                  <div className="msd-metric-label">
-                    {lang === 'en' ? 'Block-sparse attention skip' : '近无损块稀疏计算跳过率'}
-                  </div>
+              <div className="msd-metric-foot">
+                <div className="msd-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>
+                  <span>860.2s → 76.4s</span>
+                  <span style={{ color: 'var(--accent-text)', fontWeight: 600 }}>-91.1%</span>
                 </div>
-                <div className="msd-metric-foot">
-                  <div className="msd-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>
-                    <span>1.5–1.8× E2E</span>
-                    <span>20% active</span>
-                  </div>
-                  <div className="msd-mini-blocks" aria-hidden="true">
-                    {Array.from({ length: 10 }, (_, i) => (
-                      <span key={i} className={i < 2 ? 'is-on' : ''} />
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 3: RotateAttention & MXAttention */}
-              <div className="msd-metric-card">
-                <div>
-                  <div className="msd-metric-tag">ROTATEATTENTION · ECCV ’26</div>
-                  <div className="msd-metric-num">
-                    <CountUp to={2.2} decimals={1} suffix="×" />
-                  </div>
-                  <div className="msd-metric-label">
-                    {lang === 'en' ? 'INT4 3D-RoPE kernel speedup' : 'INT4 注意力算子级提速'}
-                  </div>
-                </div>
-                <div className="msd-metric-foot">
-                  <div className="msd-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>
-                    <span>1.68× E2E</span>
-                    <span>Qmax = 7.25 MXFP4</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 4: Model Coverage */}
-              <div className="msd-metric-card">
-                <div>
-                  <div className="msd-metric-tag">ECOSYSTEM COVERAGE</div>
-                  <div className="msd-metric-num">
-                    <CountUp to={31} suffix="+" />
-                  </div>
-                  <div className="msd-metric-label">
-                    {lang === 'en' ? 'Supported multimodal models' : '已适配主流生成模型'}
-                  </div>
-                </div>
-                <div className="msd-metric-foot">
-                  <div className="msd-mono" style={{ fontSize: '0.7rem', color: 'var(--fg-muted)' }}>
-                    Video · Image · 3D · Audio
-                  </div>
+                <div className="msd-mini-gauge">
+                  <div className="msd-mini-gauge-fill" style={{ width: '91.1%' }} />
                 </div>
               </div>
             </div>
+
+            {/* Card 2: MiniMax-H3 on 4x Ascend 950 */}
+            <div className="msd-metric-card">
+              <div>
+                <div className="msd-metric-tag">MINIMAX-H3 · 4× ASCEND 950</div>
+                <div className="msd-metric-num">
+                  <CountUp to={1.95} decimals={2} suffix="×" />
+                </div>
+                <div className="msd-metric-label">
+                  {lang === 'en' ? '15s T2VA (MXFP8 + EQBSA)' : '15s 音视频加速（MXFP8+EQBSA）'}
+                </div>
+              </div>
+              <div className="msd-metric-foot">
+                <div className="msd-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>
+                  <span>1489s → 762s</span>
+                  <span>33B Omni</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 3: RainFusion 80% Sparsity */}
+            <div className="msd-metric-card">
+              <div>
+                <div className="msd-metric-tag">RAINFUSION 2.0 / RF_V3</div>
+                <div className="msd-metric-num">
+                  <CountUp to={80} suffix="%" />
+                </div>
+                <div className="msd-metric-label">
+                  {lang === 'en' ? 'Block-sparse attention skip' : '近无损块稀疏计算跳过率'}
+                </div>
+              </div>
+              <div className="msd-metric-foot">
+                <div className="msd-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>
+                  <span>1.5–1.8× E2E</span>
+                  <span>First-frame sink</span>
+                </div>
+                <div className="msd-mini-blocks" aria-hidden="true">
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <span key={i} className={i < 2 ? 'is-on' : ''} />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Card 4: Low-Bit Quantized Attention */}
+            <div className="msd-metric-card">
+              <div>
+                <div className="msd-metric-tag">ROTATEATTENTION · ECCV 2026</div>
+                <div className="msd-metric-num">
+                  <CountUp to={2.2} decimals={1} suffix="×" />
+                </div>
+                <div className="msd-metric-label">
+                  {lang === 'en' ? 'INT4 3D-RoPE FA kernel' : 'INT4 注意力算子加速'}
+                </div>
+              </div>
+              <div className="msd-metric-foot">
+                <div className="msd-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>
+                  <span>1.68× E2E</span>
+                  <span>MXFP4 Qmax=7.25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Pure Full-Width Video Comparison Showcase Window */}
+          <ScrollScaleStage>
+            <ShowcaseWindow lang={lang} />
+          </ScrollScaleStage>
+
+          {/* Standalone Sister Open-Source Repository Spotlight: Ascend/FlashGen */}
+          <Reveal delay={60}>
+            <FlashGenPromo lang={lang} />
           </Reveal>
         </div>
       </section>
@@ -203,7 +215,7 @@ export const HomePage: React.FC<HomePageProps> = ({ posts, lang, onNavigate }) =
       <TechBento lang={lang} onNavigate={onNavigate} />
 
       {/* ====================================================================
-          CHAPTER 03 / END-TO-END BENCHMARKS
+          CHAPTER 03 / END-TO-END BENCHMARKS (MiniMax-H3 + Wan2.1)
          ==================================================================== */}
       <BenchmarksSection lang={lang} />
 
@@ -237,18 +249,13 @@ export const HomePage: React.FC<HomePageProps> = ({ posts, lang, onNavigate }) =
                   {lang === 'en' ? 'Engineering Blog' : '工程技术博客'}
                 </div>
                 <h2 className="msd-h2">
-                  {lang === 'en' ? (
-                    <>
-                      Engineering Blog{' '}
-                      <span className="msd-muted">Kernels, quantization, graphs, and scaling</span>
-                    </>
-                  ) : (
-                    <>
-                      技术博客{' '}
-                      <span className="msd-muted">算子、量化、图编译与并行实测记录</span>
-                    </>
-                  )}
+                  {lang === 'en' ? 'Engineering Blog' : '技术博客'}
                 </h2>
+                <p className="msd-section-sub">
+                  {lang === 'en'
+                    ? 'Deep dives into kernels, quantization, graph compilation, and multi-NPU scaling'
+                    : '算子优化、低比特量化、图编译与多卡并行工程实测记录'}
+                </p>
               </div>
 
               <button

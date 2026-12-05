@@ -1,6 +1,6 @@
 import React from 'react';
-import { RELEASE_CONFIG } from '../data/releaseConfig';
 import { Lang, REPO_LINKS } from '../data/siteData';
+import { usePypiVersion } from '../utils/usePypiVersion';
 
 interface FooterProps {
   lang: Lang;
@@ -8,6 +8,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
+  const pypiVersion = usePypiVersion();
   return (
     <footer className="msd-footer">
       <div className="msd-wrap">
@@ -15,7 +16,14 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem', fontWeight: 650, fontSize: '0.98rem', color: 'var(--fg-strong)' }}>
               <span>MindIE SD</span>
-              <span className="msd-brand-ver">{RELEASE_CONFIG.shortVersion}</span>
+              <a
+                href={REPO_LINKS.pypi}
+                target="_blank"
+                rel="noreferrer"
+                className="msd-pypi-pill msd-mono"
+              >
+                v{pypiVersion}
+              </a>
             </div>
             <p style={{ margin: '0.75rem 0 0', fontSize: '0.84rem', color: 'var(--fg-muted)', maxWidth: '320px', lineHeight: 1.6 }}>
               {lang === 'en'

@@ -4,13 +4,14 @@ import { Lang } from '../data/siteData';
 
 interface CompareSliderProps {
   lang: Lang;
+  embedded?: boolean;
 }
 
 /**
  * Quiet Apple-grade interactive comparison frame.
  * Crisp 1px machined hairline & frosted pill handle — lets the video stay the star.
  */
-export const CompareSlider: React.FC<CompareSliderProps> = ({ lang }) => {
+export const CompareSlider: React.FC<CompareSliderProps> = ({ lang, embedded = false }) => {
   const [pos, setPos] = useState(50);
   const [dragging, setDragging] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -36,9 +37,8 @@ export const CompareSlider: React.FC<CompareSliderProps> = ({ lang }) => {
 
   const onPointerUp = () => setDragging(false);
 
-  return (
-    <div className="msd-stage-bezel">
-      <div className="msd-stage-frame">
+  const inner = (
+    <>
       <div
         ref={stageRef}
         className="msd-compare-stage"
@@ -105,7 +105,14 @@ export const CompareSlider: React.FC<CompareSliderProps> = ({ lang }) => {
           {lang === 'en' ? 'Drag divider to inspect fidelity' : '左右拖动滑块对比细节'}
         </span>
       </div>
-      </div>
+    </>
+  );
+
+  if (embedded) return inner;
+
+  return (
+    <div className="msd-stage-bezel">
+      <div className="msd-stage-frame">{inner}</div>
     </div>
   );
 };

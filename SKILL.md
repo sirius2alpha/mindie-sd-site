@@ -28,8 +28,9 @@ This skill governs all maintenance operations for the standalone **MindIE SD Web
    - `docs/zh/features/supported_matrix.md` & `examples/*/infer.md` (newly supported models, frameworks, hardware, runnable CLI flags)
    - `README.md` (`Latest News` & `Paper Citations`)
 
-2. **Update Single-Source Release Metadata**:
-   - Edit `src/data/releaseConfig.ts`: bump `version`, `shortVersion`, `releaseDate`, `cannVersion`, `torchNpuVersion`, `mindClusterVersion`.
+2. **Update Fallback Release Metadata & Showcase Config**:
+   - Edit `src/data/releaseConfig.ts`: bump `version`, `shortVersion`, `releaseDate`, `cannVersion`, `torchNpuVersion`, `mindClusterVersion`. (Navbar / Hero / Footer automatically live-fetch latest PyPI version via `src/utils/usePypiVersion.ts` and link to `https://pypi.org/project/mindiesd/`, falling back to `releaseConfig.ts`.)
+   - Edit `src/data/showcaseConfig.ts`: update `SHOWCASE_MEDIA` (`baselineVideoUrl` / `optimizedVideoUrl` for the split-screen MiniMax-H3 video slider) and `MINIMAX_H3_BENCHMARKS` when updated. Keep `src/components/FlashGenPromo.tsx` focused as a distinct external sister-repo card for `Ascend/FlashGen`.
    - Sync `"version"` in `package.json`.
 
 3. **Update Structured Site Data**:
@@ -92,7 +93,9 @@ This skill governs all maintenance operations for the standalone **MindIE SD Web
 
 | Task | Files to Edit |
 | :--- | :--- |
-| Bump version (`3.2.0 → 3.3.0`) | `src/data/releaseConfig.ts`, `package.json` |
+| Bump version (`3.3.2 → 3.4.0`) | `src/data/releaseConfig.ts`, `package.json` (live PyPI auto-syncs via `src/utils/usePypiVersion.ts`) |
+| Replace MiniMax-H3 split-compare MP4 videos | `src/data/showcaseConfig.ts`, `public/assets/minimax_h3_*.mp4`, `src/components/ShowcaseWindow.tsx` |
+| Edit sister-repo spotlight (`Ascend/FlashGen`) | `src/components/FlashGenPromo.tsx`, `src/data/showcaseConfig.ts` |
 | Add/edit blog post | `src/content/blog/<slug>.md`, `public/assets/*` |
 | Add/edit paper & BibTeX | `src/data/siteData.ts` (`PAPERS`) |
 | Add/edit supported models | `src/data/models.ts` (`SUPPORTED_MODELS`) |

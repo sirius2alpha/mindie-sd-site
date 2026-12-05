@@ -4,13 +4,28 @@ import { Lang, REPO_LINKS } from '../data/siteData';
 import { BlogPost } from '../utils/blogLoader';
 import { SurfaceCard } from './TechEffects';
 
+export interface ReturnOrigin {
+  scrollY: number;
+  sectionId: string | null;
+  labelEn: string;
+  labelZh: string;
+}
+
 interface BlogIndexProps {
   posts: BlogPost[];
   lang: Lang;
   onNavigate: (hash: string) => void;
+  returnOrigin?: ReturnOrigin | null;
+  onReturnHome?: () => void;
 }
 
-export const BlogIndex: React.FC<BlogIndexProps> = ({ posts, lang, onNavigate }) => {
+export const BlogIndex: React.FC<BlogIndexProps> = ({
+  posts,
+  lang,
+  onNavigate,
+  returnOrigin,
+  onReturnHome,
+}) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [query, setQuery] = useState('');
 
@@ -40,25 +55,40 @@ export const BlogIndex: React.FC<BlogIndexProps> = ({ posts, lang, onNavigate })
   const rest = filtered.filter((p) => p.slug !== featured?.slug);
 
   return (
-    <main className="msd-chapter" style={{ paddingTop: '64px' }}>
+    <main className="msd-chapter" style={{ paddingTop: '52px' }}>
       <div className="msd-wrap">
+        <div style={{ marginBottom: '1.5rem' }}>
+          <button
+            type="button"
+            className="msd-link-action"
+            style={{ fontSize: '0.86rem', color: 'var(--fg-muted)', padding: 0 }}
+            onClick={() => (onReturnHome ? onReturnHome() : onNavigate('#/'))}
+          >
+            <ArrowLeft size={14} />
+            <span>
+              {returnOrigin && returnOrigin.scrollY > 120
+                ? lang === 'en'
+                  ? `Back to ${returnOrigin.labelEn}`
+                  : `返回「${returnOrigin.labelZh}」`
+                : lang === 'en'
+                  ? 'Back to Home'
+                  : '返回首页'}
+            </span>
+          </button>
+        </div>
+
         <div style={{ maxWidth: '720px', marginBottom: '2.5rem' }}>
           <div className="msd-eyebrow">
             {lang === 'en' ? 'Engineering Blog' : '工程技术博客'}
           </div>
           <h1 className="msd-h1 msd-h1-metal" style={{ fontSize: 'clamp(2.3rem, 5vw, 3.6rem)' }}>
-            {lang === 'en' ? (
-              <>
-                Engineering Blog.{' '}
-                <span className="msd-muted">Deep dives from MindIE SD.</span>
-              </>
-            ) : (
-              <>
-                MindIE SD 技术博客{' '}
-                <span className="msd-muted">量化、稀疏、图编译与并行实践</span>
-              </>
-            )}
+            {lang === 'en' ? 'Engineering Blog' : 'MindIE SD 技术博客'}
           </h1>
+          <p className="msd-section-sub" style={{ fontSize: '1.08rem' }}>
+            {lang === 'en'
+              ? 'Deep dives into quantization, block sparsity, ACLGraph compilation, and multi-NPU scaling.'
+              : '涵盖低比特量化、块稀疏注意力、图编译与多卡并行的工程实践记录'}
+          </p>
         </div>
 
         {/* Apple Segmented Category Filter + Pill Search */}
@@ -246,9 +276,20 @@ interface BlogArticleProps {
   allPosts: BlogPost[];
   lang: Lang;
   onNavigate: (hash: string) => void;
+  returnOrigin?: ReturnOrigin | null;
+  entrySource?: 'home' | 'blog' | 'direct';
+  onReturnHome?: () => void;
 }
 
-export const BlogArticle: React.FC<BlogArticleProps> = ({ post, allPosts, lang, onNavigate }) => {
+export const BlogArticle: React.FC<BlogArticleProps> = ({
+  post,
+  allPosts,
+  lang,
+  onNavigate,
+  returnOrigin,
+  entrySource = 'direct',
+  onReturnHome,
+}) => {
   const [activeId, setActiveId] = useState<string>(post.toc[0]?.id || '');
 
   useEffect(() => {
@@ -280,18 +321,79 @@ export const BlogArticle: React.FC<BlogArticleProps> = ({ post, allPosts, lang, 
   const prevPost = idx > 0 ? allPosts[idx - 1] : null;
   const nextPost = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : null;
 
+  const homeReturnLabel =
+    returnOrigin && returnOrigin.scrollY > 120
+      ? lang === 'en'
+        ? `Back to ${returnOrigin.labelEn}`
+        : `返回「${returnOrigin.labelZh}」`
+      : lang === 'en'
+        ? 'Back to Home'
+        : '返回首页';
+
+  const handleBackHome = () => {
+    if (onReturnHome) {
+      onReturnHome();
+    } else {
+      onNavigate('#/');
+    }
+  };
+
   return (
     <main className="msd-chapter" style={{ paddingTop: '52px' }}>
       <div className="msd-wrap">
-        <button
-          type="button"
-          className="msd-link-action"
-          style={{ fontSize: '0.86rem', marginBottom: '2rem', color: 'var(--fg-muted)' }}
-          onClick={() => onNavigate('#/blog')}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '0.65rem 1.25rem',
+            marginBottom: '2rem',
+          }}
         >
-          <ArrowLeft size={14} />
-          <span>{lang === 'en' ? 'All Engineering Posts' : '返回全部技术博客'}</span>
-        </button>
+          {entrySource === 'blog' ? (
+            <>
+              <button
+                type="button"
+                className="msd-link-action"
+                style={{ fontSize: '0.88rem', padding: 0 }}
+                onClick={() => onNavigate('#/blog')}
+              >
+                <ArrowLeft size={14} />
+                <span>{lang === 'en' ? 'All Engineering Posts' : '返回全部技术博客'}</span>
+              </button>
+              <span style={{ color: 'var(--fg-dim)', fontSize: '0.8rem' }}>/</span>
+              <button
+                type="button"
+                className="msd-link-action"
+                style={{ fontSize: '0.86rem', color: 'var(--fg-muted)', padding: 0 }}
+                onClick={handleBackHome}
+              >
+                <span>{homeReturnLabel}</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="msd-link-action"
+                style={{ fontSize: '0.88rem', padding: 0 }}
+                onClick={handleBackHome}
+              >
+                <ArrowLeft size={14} />
+                <span>{homeReturnLabel}</span>
+              </button>
+              <span style={{ color: 'var(--fg-dim)', fontSize: '0.8rem' }}>/</span>
+              <button
+                type="button"
+                className="msd-link-action"
+                style={{ fontSize: '0.86rem', color: 'var(--fg-muted)', padding: 0 }}
+                onClick={() => onNavigate('#/blog')}
+              >
+                <span>{lang === 'en' ? 'All Engineering Posts' : '全部技术博客'}</span>
+              </button>
+            </>
+          )}
+        </div>
 
         {/* Clean Editorial Header */}
         <header style={{ maxWidth: '820px', paddingBottom: '2.5rem', marginBottom: '3rem', borderBottom: '1px solid var(--hairline)' }}>
@@ -412,6 +514,36 @@ export const BlogArticle: React.FC<BlogArticleProps> = ({ post, allPosts, lang, 
                   </div>
                 </SurfaceCard>
               )}
+            </div>
+            {/* Bottom Return Action */}
+            <div
+              style={{
+                marginTop: '1.75rem',
+                display: 'flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '0.65rem 1.25rem',
+                maxWidth: '740px',
+              }}
+            >
+              <button
+                type="button"
+                className="msd-link-action"
+                style={{ fontSize: '0.86rem', padding: 0 }}
+                onClick={handleBackHome}
+              >
+                <ArrowLeft size={14} />
+                <span>{homeReturnLabel}</span>
+              </button>
+              <span style={{ color: 'var(--fg-dim)', fontSize: '0.8rem' }}>/</span>
+              <button
+                type="button"
+                className="msd-link-action"
+                style={{ fontSize: '0.84rem', color: 'var(--fg-muted)', padding: 0 }}
+                onClick={() => onNavigate('#/blog')}
+              >
+                <span>{lang === 'en' ? 'All Engineering Posts' : '浏览全部技术博客'}</span>
+              </button>
             </div>
           </div>
         </div>
