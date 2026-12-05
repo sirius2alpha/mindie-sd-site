@@ -7,19 +7,19 @@
  *   2. Fill `baselineVideoUrl` and `flashgenVideoUrl` below and push to `main`.
  */
 export const SHOWCASE_MEDIA = {
-  /** Left pane: MiniMax-H3 BF16 baseline (4x Ascend 950DT, 1344x768@24fps, 10.1s, 50 steps, seed=1101) */
+  /** Left pane: MiniMax-H3 BF16 baseline (4x Ascend 950DT, 1344x768@24fps, 8.0s, 50 steps, seed=1101) */
   baselineVideoUrl: './assets/minimax_h3_bf16.mp4',
-  /** Right pane: MiniMax-H3 W8A8 online MXFP8 (4x Ascend 950DT, 1344x768@24fps, 10.1s, 50 steps, seed=1101) */
+  /** Right pane: MiniMax-H3 W8A8 online MXFP8 with 10-step BF16 prefix fallback (4x Ascend 950DT, 1344x768@24fps, 8.0s, 50 steps, seed=1101) */
   optimizedVideoUrl: './assets/minimax_h3_w8a8_mxfp8.mp4',
   /** Optional poster image URL */
   posterUrl: '',
   leftTitle: { en: 'MiniMax-H3 · BF16 Baseline', zh: 'MiniMax-H3 · BF16 基线' },
   leftTag: { en: '50 Steps · 4× 950DT', zh: '50 步 · 4× 950DT' },
   rightTitle: { en: 'MiniMax-H3 · W8A8 MXFP8', zh: 'MiniMax-H3 · W8A8 MXFP8' },
-  rightTag: { en: 'Online Quant · 50 Steps', zh: '在线量化 · 50 步' },
+  rightTag: { en: 'Online Quant · Prefix-10 BF16', zh: '在线量化 · 前 10 步 BF16 回退' },
   caption: {
-    en: 'Official MiniMax-H3 T2VA Starship prompt · 1344×768 @ 24fps · 10.1s · 32kHz Stereo Audio · seed=1101 (4× Ascend 950DT, USP=4)',
-    zh: 'MiniMax-H3 官方星舰舰长 T2VA 提示词实拍 · 1344×768 @ 24fps · 10.1s · 32kHz 双声道原生音频 · seed=1101（4× Ascend 950DT，USP=4）',
+    en: 'MiniMax-H3 T2VA Alpine Meadow Accordion · 1344×768 @ 24fps · 8.0s · 32kHz Stereo Audio · seed=1101 · W8A8 MXFP8 (10-step BF16 prefix) · 4× Ascend 950DT, USP=4',
+    zh: 'MiniMax-H3 草原手风琴 T2VA 实拍对比 · 1344×768 @ 24fps · 8.0s · 32kHz 双声道原生音频 · seed=1101 · W8A8 MXFP8（前 10 步 BF16 回退）· 4× Ascend 950DT，USP=4',
   },
   /** Official standalone Ascend/FlashGen distillation framework repository on GitCode */
   flashgenRepoUrl: 'https://gitcode.com/Ascend/FlashGen',

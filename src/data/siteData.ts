@@ -294,45 +294,6 @@ export const WAN_MULTI_NPU_BENCHMARKS: BenchmarkEntry[] = [
   },
 ];
 
-export const WAN_CACHE_DEMOS = [
-  {
-    id: 'base',
-    gif: './assets/wan_base.gif',
-    tier: 'BASELINE · DENSE FA',
-    latency: '860.2s',
-    speedup: '1.00×',
-    note: { en: 'Single-card Atlas 800I A2 (50 steps)', zh: '单卡 Atlas 800I A2（50 步基线）' },
-    featured: false,
-  },
-  {
-    id: 'cache16',
-    gif: './assets/wan_cache_1_6.gif',
-    tier: 'ATTENTIONCACHE · 1.6',
-    latency: '631.7s',
-    speedup: '1.36×',
-    note: { en: 'Conservative reuse · Zero visible drift', zh: '保守复用档位 · 画质零感知变化' },
-    featured: false,
-  },
-  {
-    id: 'cache20',
-    gif: './assets/wan_cache_2_0.gif',
-    tier: 'ATTENTIONCACHE · 2.0',
-    latency: '541.8s',
-    speedup: '1.59×',
-    note: { en: 'Balanced cross-step feature reuse', zh: '均衡跨步特征复用档位' },
-    featured: false,
-  },
-  {
-    id: 'cache24',
-    gif: './assets/wan_cache_2_4.gif',
-    tier: 'ATTENTIONCACHE · 2.4',
-    latency: '516.9s',
-    speedup: '1.66×',
-    note: { en: 'Best single-card E2E latency (-39.9%)', zh: '单卡最优端到端时延（耗时降 39.9%）' },
-    featured: true,
-  },
-];
-
 export interface AgentStage {
   code: string;
   title: BiText;

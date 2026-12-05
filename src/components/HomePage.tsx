@@ -10,7 +10,7 @@ import { ResearchSection } from './ResearchSection';
 import { ShowcaseWindow } from './ShowcaseWindow';
 import { StackComposer } from './StackComposer';
 import { TechBento } from './TechBento';
-import { CountUp, Reveal, ScrollScaleStage, SurfaceCard } from './TechEffects';
+import { CountUp, Reveal, SurfaceCard } from './TechEffects';
 
 interface HomePageProps {
   posts: BlogPost[];
@@ -198,9 +198,9 @@ export const HomePage: React.FC<HomePageProps> = ({ posts, lang, onNavigate }) =
           </div>
 
           {/* Pure Full-Width Video Comparison Showcase Window */}
-          <ScrollScaleStage>
+          <div className="msd-stage-wrap">
             <ShowcaseWindow lang={lang} />
-          </ScrollScaleStage>
+          </div>
 
           {/* Standalone Sister Open-Source Repository Spotlight: Ascend/FlashGen */}
           <Reveal delay={60}>
