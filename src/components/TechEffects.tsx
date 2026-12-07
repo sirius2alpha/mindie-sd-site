@@ -1,5 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+export const trackCardSpecular = (e: React.MouseEvent<HTMLElement>) => {
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+};
+
 interface SurfaceCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   clickable?: boolean;
@@ -7,7 +14,7 @@ interface SurfaceCardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Quiet brushed-aluminum surface card (Apple Pro hardware restraint).
- * Subtle specular light sheen only — zero neon glare or rotating border beams.
+ * Subtle specular light sheen with zero neon glare or rotating border beams.
  */
 export const SurfaceCard: React.FC<SurfaceCardProps> = ({
   children,

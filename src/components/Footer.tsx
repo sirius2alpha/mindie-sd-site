@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Lang, REPO_LINKS } from '../data/siteData';
 import { usePypiVersion } from '../utils/usePypiVersion';
 
@@ -14,18 +15,21 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
       <div className="msd-wrap">
         <div className="msd-footer-grid">
           <div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem', fontWeight: 650, fontSize: '0.98rem', color: 'var(--fg-strong)' }}>
-              <span>MindIE SD</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.7rem' }}>
+              <span className="msd-brand" style={{ cursor: 'default' }}>
+                MindIE SD
+              </span>
               <a
                 href={REPO_LINKS.pypi}
                 target="_blank"
                 rel="noreferrer"
-                className="msd-pypi-pill msd-mono"
+                className="msd-pypi-link"
               >
-                v{pypiVersion}
+                <span>v{pypiVersion}</span>
+                <ArrowUpRight size={14} />
               </a>
             </div>
-            <p style={{ margin: '0.75rem 0 0', fontSize: '0.84rem', color: 'var(--fg-muted)', maxWidth: '320px', lineHeight: 1.6 }}>
+            <p className="msd-meta-line" style={{ margin: '0.85rem 0 0', maxWidth: '34ch' }}>
               {lang === 'en'
                 ? 'Full-stack multimodal diffusion inference engine for Huawei Ascend NPUs.'
                 : '面向华为昇腾 NPU 的开源多模态扩散模型全栈推理引擎。'}
@@ -35,33 +39,97 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
           <div className="msd-footer-col">
             <h4>{lang === 'en' ? 'Explore' : '导航'}</h4>
             <ul>
-              <li><button type="button" onClick={() => onNavigate('#/')}>{lang === 'en' ? 'Overview' : '概览'}</button></li>
-              <li><button type="button" onClick={() => onNavigate('#/#stack')}>{lang === 'en' ? 'Architecture' : '架构'}</button></li>
-              <li><button type="button" onClick={() => onNavigate('#/#benchmarks')}>{lang === 'en' ? 'Performance' : '性能'}</button></li>
-              <li><button type="button" onClick={() => onNavigate('#/blog')}>{lang === 'en' ? 'Engineering Blog' : '技术博客'}</button></li>
+              <li>
+                <button type="button" onClick={() => onNavigate('#/')}>
+                  {lang === 'en' ? 'Overview' : '概览'}
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('#/#stack')}>
+                  {lang === 'en' ? 'Architecture' : '架构'}
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('#/#benchmarks')}>
+                  {lang === 'en' ? 'Performance' : '性能'}
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('#/blog')}>
+                  {lang === 'en' ? 'Engineering blog' : '技术博客'}
+                </button>
+              </li>
             </ul>
           </div>
 
           <div className="msd-footer-col">
-            <h4>{lang === 'en' ? 'Research' : '论文与生态'}</h4>
+            <h4>{lang === 'en' ? 'Research & ecosystem' : '论文与生态'}</h4>
             <ul>
-              <li><a href={REPO_LINKS.mxAttentionArxiv} target="_blank" rel="noreferrer">MXAttention</a></li>
-              <li><a href={REPO_LINKS.rotateAttentionArxiv} target="_blank" rel="noreferrer">RotateAttention</a></li>
-              <li><a href={REPO_LINKS.rainFusionPdf} target="_blank" rel="noreferrer">RainFusion 2.0</a></li>
-              <li><a href={REPO_LINKS.vllmOmni} target="_blank" rel="noreferrer">vLLM-Omni</a></li>
-              <li><a href={REPO_LINKS.cacheDit} target="_blank" rel="noreferrer">Cache-DiT</a></li>
+              <li>
+                <a href={REPO_LINKS.mxAttentionArxiv} target="_blank" rel="noreferrer">
+                  MXAttention
+                </a>
+              </li>
+              <li>
+                <a href={REPO_LINKS.rotateAttentionArxiv} target="_blank" rel="noreferrer">
+                  RotateAttention
+                </a>
+              </li>
+              <li>
+                <a href={REPO_LINKS.rainFusionPdf} target="_blank" rel="noreferrer">
+                  RainFusion 2.0
+                </a>
+              </li>
+              <li>
+                <a href="https://gitcode.com/Ascend/FlashGen" target="_blank" rel="noreferrer">
+                  Ascend/FlashGen
+                </a>
+              </li>
+              <li>
+                <a href={REPO_LINKS.vllmOmni} target="_blank" rel="noreferrer">
+                  vLLM-Omni
+                </a>
+              </li>
             </ul>
           </div>
 
           <div className="msd-footer-col">
             <h4>{lang === 'en' ? 'Community' : '社区'}</h4>
             <ul>
-              <li><a href={REPO_LINKS.gitcode} target="_blank" rel="noreferrer">GitCode</a></li>
-              <li><a href={lang === 'en' ? REPO_LINKS.docsEn : REPO_LINKS.docsZh} target="_blank" rel="noreferrer">Read the Docs</a></li>
-              <li><a href={REPO_LINKS.pypi} target="_blank" rel="noreferrer">PyPI</a></li>
-              <li><a href={REPO_LINKS.modelers} target="_blank" rel="noreferrer">Modelers</a></li>
-              <li><a href={REPO_LINKS.sigMeeting} target="_blank" rel="noreferrer">SIG Meetings</a></li>
-              <li><a href="./rss.xml" target="_blank" rel="noreferrer">RSS Feed</a></li>
+              <li>
+                <a href={REPO_LINKS.gitcode} target="_blank" rel="noreferrer">
+                  GitCode
+                </a>
+              </li>
+              <li>
+                <a
+                  href={lang === 'en' ? REPO_LINKS.docsEn : REPO_LINKS.docsZh}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Read the Docs
+                </a>
+              </li>
+              <li>
+                <a href={REPO_LINKS.pypi} target="_blank" rel="noreferrer">
+                  PyPI
+                </a>
+              </li>
+              <li>
+                <a href={REPO_LINKS.modelers} target="_blank" rel="noreferrer">
+                  Modelers
+                </a>
+              </li>
+              <li>
+                <a href={REPO_LINKS.sigMeeting} target="_blank" rel="noreferrer">
+                  SIG Meetings
+                </a>
+              </li>
+              <li>
+                <a href="./rss.xml" target="_blank" rel="noreferrer">
+                  RSS Feed
+                </a>
+              </li>
             </ul>
           </div>
         </div>

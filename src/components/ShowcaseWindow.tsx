@@ -57,35 +57,52 @@ export const ShowcaseWindow: React.FC<ShowcaseWindowProps> = ({ lang }) => {
   if (!hasH3Videos) return null;
 
   return (
-    <div className="msd-stage-bezel">
+    <div>
       <div className="msd-stage-frame">
-        <div className="msd-h3-video-stage">
+        <div
+          ref={stageRef}
+          className="msd-compare-stage"
+          onPointerDown={onSplitPointerDown}
+          onPointerMove={onSplitPointerMove}
+          onPointerUp={onSplitPointerUp}
+          onPointerCancel={onSplitPointerUp}
+          role="slider"
+          aria-label={
+            lang === 'en'
+              ? 'Drag horizontally to compare MiniMax-H3 BF16 baseline against W8A8 MXFP8'
+              : '左右拖动对比 MiniMax-H3 BF16 基线与 W8A8 MXFP8 画质'
+          }
+          aria-valuemin={6}
+          aria-valuemax={94}
+          aria-valuenow={Math.round(splitPos)}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowLeft') setSplitPos((p) => Math.max(6, p - 4));
+            if (e.key === 'ArrowRight') setSplitPos((p) => Math.min(94, p + 4));
+          }}
+        >
+          {/* Base layer (Right): W8A8 MXFP8 with 10-step BF16 prefix fallback */}
+          <video
+            ref={rightVidRef}
+            src={SHOWCASE_MEDIA.optimizedVideoUrl}
+            poster={SHOWCASE_MEDIA.posterUrl || undefined}
+            className="msd-compare-img"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onLoadedData={handleLoadedData}
+          />
+
+          {/* Top clipped layer (Left): BF16 Baseline */}
           <div
-            ref={stageRef}
-            className="msd-compare-stage is-video"
-            onPointerDown={onSplitPointerDown}
-            onPointerMove={onSplitPointerMove}
-            onPointerUp={onSplitPointerUp}
-            onPointerCancel={onSplitPointerUp}
-            role="slider"
-            aria-label={
-              lang === 'en'
-                ? 'Drag to compare MiniMax-H3 BF16 vs W8A8 MXFP8'
-                : '左右拖动对比 MiniMax-H3 BF16 基线与 W8A8 MXFP8 画质'
-            }
-            aria-valuemin={6}
-            aria-valuemax={94}
-            aria-valuenow={Math.round(splitPos)}
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowLeft') setSplitPos((p) => Math.max(6, p - 4));
-              if (e.key === 'ArrowRight') setSplitPos((p) => Math.min(94, p + 4));
-            }}
+            className="msd-compare-clip"
+            style={{ clipPath: `inset(0 ${100 - splitPos}% 0 0)` }}
           >
-            {/* Right / Base layer: W8A8 MXFP8 */}
             <video
-              ref={rightVidRef}
-              src={SHOWCASE_MEDIA.optimizedVideoUrl}
+              ref={leftVidRef}
+              src={SHOWCASE_MEDIA.baselineVideoUrl}
               poster={SHOWCASE_MEDIA.posterUrl || undefined}
               className="msd-compare-img"
               autoPlay
@@ -94,42 +111,21 @@ export const ShowcaseWindow: React.FC<ShowcaseWindowProps> = ({ lang }) => {
               playsInline
               preload="auto"
               onLoadedData={handleLoadedData}
+              onTimeUpdate={handleTimeUpdate}
             />
+          </div>
 
-            {/* Left / Clipped top layer: BF16 Baseline */}
-            <div
-              className="msd-compare-clip"
-              style={{ clipPath: `inset(0 ${100 - splitPos}% 0 0)` }}
-            >
-              <video
-                ref={leftVidRef}
-                src={SHOWCASE_MEDIA.baselineVideoUrl}
-                poster={SHOWCASE_MEDIA.posterUrl || undefined}
-                className="msd-compare-img"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                onLoadedData={handleLoadedData}
-                onTimeUpdate={handleTimeUpdate}
-              />
-            </div>
+          <div className="msd-compare-scrim" aria-hidden="true" />
 
-            <div className="msd-compare-scrim" aria-hidden="true" />
+          <span className="msd-stage-label is-left">
+            {lang === 'en' ? 'BF16 baseline' : 'BF16 基线'}
+          </span>
 
-            <div className="msd-stage-badge" style={{ left: '1.1rem' }}>
-              <strong>{lang === 'en' ? 'BF16 Baseline' : 'BF16 基线'}</strong>
-            </div>
+          <span className="msd-stage-label is-right">W8A8 MXFP8</span>
 
-            <div className="msd-stage-badge" style={{ right: '1.1rem' }}>
-              <strong style={{ color: '#ff6961' }}>W8A8 MXFP8</strong>
-            </div>
-
-            <div className="msd-compare-divider" style={{ left: `${splitPos}%` }}>
-              <div className="msd-compare-knob">
-                <MoveHorizontal size={15} strokeWidth={2} />
-              </div>
+          <div className="msd-compare-divider" style={{ left: `${splitPos}%` }}>
+            <div className="msd-compare-knob" aria-hidden="true">
+              <MoveHorizontal size={17} strokeWidth={2} />
             </div>
           </div>
         </div>

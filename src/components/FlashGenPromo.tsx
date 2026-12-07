@@ -1,94 +1,82 @@
 import React from 'react';
-import { ArrowUpRight, ExternalLink, GitBranch, Zap } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, GitBranch } from 'lucide-react';
 import { SHOWCASE_MEDIA } from '../data/showcaseConfig';
 import { Lang } from '../data/siteData';
+import { Reveal, trackCardSpecular } from './TechEffects';
 
 interface FlashGenPromoProps {
   lang: Lang;
 }
 
 /**
- * Distinct external Sister-Repository spotlight card for Ascend/FlashGen.
- * Visually separated from MindIE SD's own product modules so visitors clearly
- * recognize FlashGen as a standalone Ascend open-source distillation repository.
+ * Standalone external Sister-Repository band for Ascend/FlashGen.
+ * Uses warm amber and titanium accents, visually separate from MindIE SD crimson,
+ * so visitors immediately recognize FlashGen as an independent open-source repository.
  */
 export const FlashGenPromo: React.FC<FlashGenPromoProps> = ({ lang }) => {
   return (
-    <aside className="msd-sister-repo" aria-label="Sister Open-Source Repository: Ascend/FlashGen">
-      <div className="msd-sister-left">
-        <div className="msd-sister-icon" aria-hidden="true">
-          <Zap size={20} strokeWidth={2.2} />
-        </div>
-
-        <div style={{ minWidth: 0 }}>
-          <div className="msd-sister-meta">
-            <span className="msd-sister-badge">
-              {lang === 'en' ? 'SISTER REPOSITORY' : '昇腾独立开源仓'}
-            </span>
-            <a
-              href={SHOWCASE_MEDIA.flashgenRepoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="msd-sister-path msd-mono"
-            >
-              <GitBranch size={11} />
-              <span>gitcode.com/Ascend/FlashGen</span>
-            </a>
-          </div>
-
-          <h3 className="msd-sister-title">
-            {lang === 'en' ? (
-              <>
-                FlashGen{' '}
-                <span className="msd-sister-sub">
-                  — Ascend-Native Diffusion Distillation Training Framework
+    <section className="msd-sister-band" aria-label="Sister open-source repository Ascend/FlashGen">
+      <div className="msd-wrap">
+        <Reveal>
+          <aside className="msd-sister-repo msd-specular-card" onMouseMove={trackCardSpecular}>
+            <div>
+              <a
+                href={SHOWCASE_MEDIA.flashgenRepoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="msd-sister-source"
+              >
+                <GitBranch size={15} />
+                <span>
+                  {lang === 'en'
+                    ? 'gitcode.com/Ascend/FlashGen · Standalone sister repository'
+                    : 'gitcode.com/Ascend/FlashGen · 昇腾独立开源姐妹仓'}
                 </span>
-              </>
-            ) : (
-              <>
-                FlashGen{' '}
-                <span className="msd-sister-sub">
-                  — 昇腾独立开源的扩散模型步数蒸馏框架
-                </span>
-              </>
-            )}
-          </h3>
+              </a>
 
-          <p className="msd-sister-desc">
-            {lang === 'en'
-              ? 'Standalone Ascend distillation repo powered by DMD / DMD2: compresses 50-step Wan2.1 & 33B MiniMax-H3 models down to 4 steps across FastVideo, DiffSynth-Studio (ZeRO-3), and LightX2V (FSDP2). Distilled 4-step LoRAs deploy directly on MindIE SD & vLLM-Omni.'
-              : '与 MindIE SD（推理侧）互补的独立训练仓库，基于 DMD / DMD2 蒸馏算法将 Wan2.1 与 33B MiniMax-H3 从 50 步压缩至 4 步，支持 FastVideo、DiffSynth-Studio (ZeRO-3) 与 LightX2V (FSDP2) 三大后端；训练出的 4 步 LoRA 可直接接入 MindIE SD / vLLM-Omni 推理。'}
-          </p>
+              <h2 className="msd-h2">
+                {lang === 'en'
+                  ? 'Distill 50-step video models to 4 steps with FlashGen'
+                  : '用独立训练仓 FlashGen 将 50 步生成蒸馏至 4 步'}
+              </h2>
 
-          <div className="msd-sister-chips">
-            <span className="msd-chip">50 → 4 Steps · DMD / DMD2</span>
-            <span className="msd-chip">FastVideo · DiffSynth ZeRO-3 · LightX2V FSDP2</span>
-            <span className="msd-chip">MiniMax-H3 &amp; Wan2.1</span>
-          </div>
-        </div>
+              <p className="msd-section-sub">
+                {lang === 'en'
+                  ? 'FlashGen is a separate Ascend open-source training repository focused on DMD and DMD2 step distillation. Train 4-step LoRAs for Wan2.1 and 33B MiniMax-H3, then deploy them directly in MindIE SD and vLLM-Omni without merging weights.'
+                  : 'FlashGen 是与 MindIE SD（推理侧）互补的独立开源蒸馏训练仓，基于 DMD 与 DMD2 算法将 Wan2.1 和 33B MiniMax-H3 压缩至 4 步；产出的 LoRA 权重无需离线合并，可直接挂载至 MindIE SD 与 vLLM-Omni 在线推理。'}
+              </p>
+
+              <div className="msd-sister-specs">
+                <span>{lang === 'en' ? '50 to 4 steps (DMD / DMD2)' : '50 步压缩至 4 步（DMD / DMD2）'}</span>
+                <span>FastVideo · DiffSynth ZeRO-3 · LightX2V FSDP2</span>
+                <span>MiniMax-H3 &amp; Wan2.1</span>
+              </div>
+            </div>
+
+            <div className="msd-sister-actions">
+              <a
+                href={SHOWCASE_MEDIA.flashgenRepoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="msd-sister-cta"
+              >
+                <span>{lang === 'en' ? 'Explore Ascend/FlashGen' : '前往 FlashGen 仓库'}</span>
+                <ArrowUpRight size={17} />
+              </a>
+
+              <a
+                href={SHOWCASE_MEDIA.flashgenModelScopeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="msd-text-link"
+              >
+                <span>{lang === 'en' ? 'Download 4-step LoRA weights' : '获取 ModelScope 4 步权重'}</span>
+                <ExternalLink size={14} />
+              </a>
+            </div>
+          </aside>
+        </Reveal>
       </div>
-
-      <div className="msd-sister-actions">
-        <a
-          href={SHOWCASE_MEDIA.flashgenRepoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="msd-sister-cta-primary"
-        >
-          <span>{lang === 'en' ? 'Explore Ascend/FlashGen' : '前往 FlashGen 仓库'}</span>
-          <ArrowUpRight size={15} />
-        </a>
-
-        <a
-          href={SHOWCASE_MEDIA.flashgenModelScopeUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="msd-sister-cta-secondary"
-        >
-          <span>{lang === 'en' ? '4-Step LoRA Weights' : 'ModelScope 4 步权重'}</span>
-          <ExternalLink size={12} />
-        </a>
-      </div>
-    </aside>
+    </section>
   );
 };

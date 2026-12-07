@@ -52,23 +52,21 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
     <section id="playground" className="msd-chapter">
       <div className="msd-wrap">
         <Reveal>
-          <div style={{ maxWidth: '680px', marginBottom: '2.25rem' }}>
-            <div className="msd-eyebrow">
-              {lang === 'en' ? 'Quick Start' : '快速部署'}
+          <div className="msd-section-head">
+            <div>
+              <h2 className="msd-h2">
+                {lang === 'en' ? 'Generate runnable Ascend configs' : '生成昇腾部署与 API 配置'}
+              </h2>
+              <p className="msd-section-sub">
+                {lang === 'en'
+                  ? 'Select a model, Ascend platform, and precision tier to copy ready-to-run serving commands or Python API snippets.'
+                  : '按模型、昇腾硬件平台与精度档位即时生成可直接运行的服务化脚本与 Python API 代码。'}
+              </p>
             </div>
-            <h2 className="msd-h2">
-              {lang === 'en' ? 'Deployment & API Configurator' : '模型部署与 API 配置'}
-            </h2>
-            <p className="msd-section-sub">
-              {lang === 'en'
-                ? 'Runnable launch scripts & Python APIs by model, Ascend hardware, and precision tier'
-                : '按模型、昇腾机型与精度档位生成可直接运行的启动命令与代码'}
-            </p>
           </div>
         </Reveal>
 
-        <Reveal delay={60}>
-          {/* Clean Apple Segmented Selector Bar */}
+        <Reveal delay={50}>
           <div
             style={{
               display: 'flex',
@@ -78,7 +76,7 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
               marginBottom: '1.25rem',
             }}
           >
-            <div className="msd-segmented">
+            <div className="msd-segmented" role="group" aria-label={lang === 'en' ? 'Model' : '模型'}>
               {COMPOSER_MODELS.map((m) => (
                 <button
                   key={m.id}
@@ -91,7 +89,7 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
               ))}
             </div>
 
-            <div className="msd-segmented">
+            <div className="msd-segmented" role="group" aria-label={lang === 'en' ? 'Hardware' : '硬件'}>
               {COMPOSER_HARDWARE.map((h) => (
                 <button
                   key={h.id}
@@ -104,7 +102,7 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
               ))}
             </div>
 
-            <div className="msd-segmented">
+            <div className="msd-segmented" role="group" aria-label={lang === 'en' ? 'Precision tier' : '优化档位'}>
               {COMPOSER_PROFILES.map((p) => (
                 <button
                   key={p.id}
@@ -118,65 +116,38 @@ export const StackComposer: React.FC<StackComposerProps> = ({ lang }) => {
             </div>
           </div>
 
-          {/* Single Unified Studio Code Window */}
           <div className="msd-code-window">
             <div className="msd-code-header">
-              <div style={{ display: 'inline-flex', alignItems: 'center', minWidth: 0, flex: 1, overflow: 'hidden' }}>
-                <span className="msd-window-dots" aria-hidden="true" style={{ flexShrink: 0 }}>
-                  <span />
-                  <span />
-                  <span />
-                </span>
-                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {recipe.filename}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleCopy}
+              <span
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  flexShrink: 0,
-                  border: '1px solid rgba(255,255,255,0.14)',
-                  background: 'rgba(255,255,255,0.06)',
-                  color: '#f5f5f7',
-                  borderRadius: '999px',
-                  padding: '0.25rem 0.72rem',
-                  fontSize: '0.73rem',
-                  cursor: 'pointer',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                  minWidth: 0,
+                  flex: 1,
                 }}
               >
-                {copied ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copied ? (lang === 'en' ? 'Copied' : '已复制') : lang === 'en' ? 'Copy' : '复制'}</span>
+                {recipe.filename}
+              </span>
+
+              <button type="button" className="msd-code-copy" onClick={handleCopy}>
+                {copied ? <Check size={14} /> : <Copy size={14} />}
+                <span>
+                  {copied ? (lang === 'en' ? 'Copied' : '已复制') : lang === 'en' ? 'Copy' : '复制'}
+                </span>
               </button>
             </div>
 
             <pre className="msd-code-pre">{recipe.code}</pre>
           </div>
 
-          {/* Minimal Footer Caption + Active Modules */}
-          <div
-            style={{
-              marginTop: '1rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '0.75rem',
-            }}
-          >
-            <span style={{ fontSize: '0.84rem', color: 'var(--fg-muted)' }}>
-              {t(recipe.summary, lang)}
-            </span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.38rem' }}>
-              {recipe.activeLayers.map((id) => (
-                <span key={id} className="msd-chip">
-                  {LAYER_LABELS[id] || id}
-                </span>
-              ))}
+          <div className="msd-composer-footer">
+            <p className="msd-body-copy">{t(recipe.summary, lang)}</p>
+            <div className="msd-meta-line">
+              <span style={{ color: 'var(--fg-strong)', fontWeight: 600 }}>
+                {lang === 'en' ? 'Active modules: ' : '启用模块：'}
+              </span>
+              <span>{recipe.activeLayers.map((id) => LAYER_LABELS[id] || id).join(' · ')}</span>
             </div>
           </div>
         </Reveal>

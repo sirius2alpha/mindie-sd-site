@@ -124,7 +124,7 @@ export const CAPABILITIES: CapabilityCard[] = [
       zh: 'USP 双流通算掩盖、FA_Power_Cap 与动态 MoE 负载均衡',
     },
     desc: {
-      en: 'Single-call usp_attention combining Ulysses, KV-AllGather, exposed-boundary FP8/MXFP8 comm quantization, and head-chunked dual-stream overlap—paired with FA_Power_Cap TDP relief and async Dynamic EPLB.',
+      en: 'Single-call usp_attention combining Ulysses, KV-AllGather, exposed-boundary FP8/MXFP8 comm quantization, and head-chunked dual-stream overlap, paired with FA_Power_Cap TDP relief and async Dynamic EPLB.',
       zh: '单接口 usp_attention 融合 Ulysses、KV-AllGather 与边界 FP8/MXFP8 通信量化；叠加 FA_Power_Cap 缓解长视频 TDP 降频与异步 DyEPLB。',
     },
     chips: ['usp_attention', 'FA_Power_Cap', 'Dynamic EPLB', 'fused_moe'],
@@ -381,7 +381,7 @@ export const PAPERS: PaperEntry[] = [
     authors: 'Jianlin Yu, Jing Lin, Linghui Kong, Aiyue Chen, Weiyi Sun, Chenyu Zeng, Wangli Lan, Jinxi Li, et al. (Huawei Technologies)',
     metrics: ['Data-Free PTQ', 'Closed-Form Qmax = 7.25', '≥95% VBench Gap Closed', '<0.01 VBench Drop'],
     summary: {
-      en: 'Solves the two numerical failure modes of MXFP4 attention—power-of-two clipping/underflow via Universal Optimal Scaling (Qmax = 7.25) and softmax row-sum drift via Pre-Normalization Quantization (PNQ)—achieving FP16-level video quality on Wan2.2 and HunyuanVideo without calibration or QAT.',
+      en: 'Solves the two numerical failure modes of MXFP4 attention: power-of-two clipping/underflow via Universal Optimal Scaling (Qmax = 7.25) and softmax row-sum drift via Pre-Normalization Quantization (PNQ), achieving FP16-level video quality on Wan2.2 and HunyuanVideo without calibration or QAT.',
       zh: '攻克 MXFP4 注意力的两大数值瓶颈：通过通用最优缩放（闭式解 Qmax = 7.25）消除 2 的幂次截断/下溢矛盾，通过预归一化量化（PNQ）保证 Softmax 权重行和精确为 1，免校准实现与 FP16 持平的视频生成质量。',
     },
     arxivUrl: REPO_LINKS.mxAttentionArxiv,
@@ -429,7 +429,7 @@ export const PAPERS: PaperEntry[] = [
     authors: 'Aiyue Chen, Yaofu Liu, Junjian Huang, Guang Lian, Yiwu Yao, Wangli Lan, Jing Lin, Zhixin Ma, Tingting Zhou, Harry Yang',
     metrics: ['80% Sparsity', '1.5–1.8× E2E Speedup', '[t,h,w] Permutation', 'First-Frame Sink'],
     summary: {
-      en: 'Online adaptive block-sparse attention combining block-mean representative mask prediction, 3D spatiotemporal token permutation, and first-frame sink protection—delivering 1.5–1.8× lossless speedup across NPUs, ASICs, and GPUs.',
+      en: 'Online adaptive block-sparse attention combining block-mean representative mask prediction, 3D spatiotemporal token permutation, and first-frame sink protection, delivering 1.5 to 1.8× lossless speedup across NPUs, ASICs, and GPUs.',
       zh: '在线自适应块稀疏注意力方案，结合块均值代表 Token 掩码预测、[t,h,w] 三维空时重排与首帧 Sink 机制，在 80% 稀疏率下跨 NPU/ASIC/GPU 取得 1.5–1.8× 无损端到端加速。',
     },
     pdfUrl: REPO_LINKS.rainFusionPdf,
@@ -480,7 +480,7 @@ export const NEWS_TIMELINE: { date: string; tag: string; text: BiText }[] = [
     date: '2026.07',
     tag: 'ECCV 2026',
     text: {
-      en: 'RotateAttention accepted to ECCV 2026 — RoPE-aware rotation and range rectification for INT4 quantized video attention.',
+      en: 'RotateAttention accepted to ECCV 2026: RoPE-aware rotation and range rectification for INT4 quantized video attention.',
       zh: 'RotateAttention 论文被顶会 ECCV 2026 正式录用。',
     },
   },
@@ -528,9 +528,9 @@ export const COMPOSER_HARDWARE = [
 ];
 
 export const COMPOSER_PROFILES = [
-  { id: 'lossless', label: { en: 'Lossless Stack', zh: '无损加速栈' } },
+  { id: 'lossless', label: { en: 'Lossless stack', zh: '无损加速栈' } },
   { id: 'sparse-cache', label: { en: 'Sparse + Cache', zh: '稀疏 + 缓存' } },
-  { id: 'quant', label: { en: 'Quantized (INT8 / MXFP4)', zh: '极低比特量化' } },
+  { id: 'quant', label: { en: 'Low-bit quant', zh: '极低比特量化' } },
 ];
 
 export function buildComposerRecipe(
@@ -558,7 +558,7 @@ export function buildComposerRecipe(
           zh: `8× ${hwName} vLLM-Omni 无损服务化配置：USP=8 序列并行、文本编码器 TP=8、VAE 8 路分块并行、逐层卸载与 Laser Attention。`,
         },
         activeLayers: ['framework', 'parallel', 'kernels', 'hardware'],
-        code: `# MindIE SD ${ver} × vLLM-Omni — MiniMax-H3 (33B) Lossless 8-NPU Serving
+        code: `# MindIE SD ${ver} x vLLM-Omni: MiniMax-H3 (33B) Lossless 8-NPU Serving
 export MODEL=/path/to/MiniMax-H3
 export PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
 export MINDIE_SD_FA_TYPE="ascend_laser_attention"
@@ -588,7 +588,7 @@ vllm serve "\${MODEL}" \\
           zh: `${hwName} 开启 RainFusion ${is950 ? 'rf_v3（EagleQBSA 块稀疏）' : 'rf_v2（80% 稀疏率）'} + Triton AdaLN/SwiGLU 单核融合。`,
         },
         activeLayers: ['compile', 'sparse', 'parallel', 'kernels', 'hardware'],
-        code: `# MindIE SD ${ver} — MiniMax-H3 RainFusion Sparse Attention + Compilation
+        code: `# MindIE SD ${ver}: MiniMax-H3 RainFusion Sparse Attention + Compilation
 import torch
 from mindiesd import sparse_attention
 from mindiesd.compilation import CompilationConfig, MindieSDBackend
@@ -627,7 +627,7 @@ out = sparse_attention(
       },
       activeLayers: ['quant', 'sparse', 'kernels', 'hardware'],
       code: is950
-        ? `# MindIE SD ${ver} — Ascend 950PR/950DT MXFP4 Attention + 4/6 Adaptive Linear
+        ? `# MindIE SD ${ver}: Ascend 950PR/950DT MXFP4 Attention + 4/6 Adaptive Linear
 from mindiesd import (
     QuantConfig, TimestepManager, TimestepPolicyConfig,
     quantize, quant_attention,
@@ -642,7 +642,7 @@ model = quantize(model, "quant_model_description_w4a4_mxfp4_fouroversix_0.json",
 
 # Data-free MXFP4 quantized attention (MXAttention Qmax=7.25 + PNQ)
 attn_out = quant_attention(q, k, v, precision="mxfp4", layout="BNSD")`
-        : `# MindIE SD ${ver} — ${hwName} Online INT8 + FP8 Quantized Attention
+        : `# MindIE SD ${ver}: ${hwName} Online INT8 + FP8 Quantized Attention
 from mindiesd import FP8FAMode, OnlineQuantConfig, quant_attention
 
 qcfg = OnlineQuantConfig(fp8_fa_mode=FP8FAMode.C8V16_TILING512)
@@ -670,7 +670,7 @@ attn_out = quant_attention(
           zh: `${hwName} 在线 W8A8（${method.toUpperCase()}）免离线校准推理，通过 vLLM-Omni 直接加载原始权重并调用 MindIE SD FLASH_ATTN。`,
         },
         activeLayers: ['framework', 'quant', 'kernels', 'hardware'],
-        code: `# MindIE SD ${ver} × vLLM-Omni — Qwen-Image-2.1 Online ${method.toUpperCase()} Serving
+        code: `# MindIE SD ${ver} x vLLM-Omni: Qwen-Image-2.1 Online ${method.toUpperCase()} Serving
 export MODEL=/path/to/Qwen-Image-2.1
 export ASCEND_RT_VISIBLE_DEVICES=0
 
@@ -696,7 +696,7 @@ vllm serve "\${MODEL}" \\
         zh: `8× ${hwName} Ulysses + True-CFG 混合并行（--cfg-parallel-size 2 --usp 4），配合 RoPE 与 norm_out AdaLN 编译融合。`,
       },
       activeLayers: ['framework', 'compile', 'parallel', 'kernels', 'hardware'],
-      code: `# MindIE SD ${ver} × vLLM-Omni — Qwen-Image-2.1 8-NPU CFG × Ulysses Serving
+      code: `# MindIE SD ${ver} x vLLM-Omni: Qwen-Image-2.1 8-NPU CFG x Ulysses Serving
 export MODEL=/path/to/Qwen-Image-2.1
 export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
 
@@ -726,7 +726,7 @@ vllm serve "\${MODEL}" \\
         profileId === 'quant'
           ? ['compile', 'quant', 'cache', 'kernels', 'hardware']
           : ['compile', 'cache', 'kernels', 'hardware'],
-      code: `# MindIE SD ${ver} — FLUX.1-dev Compilation + DiTCache${profileId === 'quant' ? ' + Quantization' : ''}
+      code: `# MindIE SD ${ver}: FLUX.1-dev Compilation + DiTCache${profileId === 'quant' ? ' + Quantization' : ''}
 import torch
 from diffusers import FluxPipeline
 from mindiesd import CacheAgent, CacheConfig${profileId === 'quant' ? ', quantize' : ''}
@@ -767,7 +767,7 @@ cache_agent = CacheAgent(cache_cfg)`,
         zh: `8× ${hwName} Wan2.1/2.2 无损加速栈：5 类 Wan2.2 编译融合 Pattern + Breakable ACLGraph + usp_attention 双流通信掩盖。`,
       },
       activeLayers: ['compile', 'parallel', 'kernels', 'hardware'],
-      code: `# MindIE SD ${ver} — Wan2.2 Pattern Fusion + Breakable Graph + USP Overlap
+      code: `# MindIE SD ${ver}: Wan2.2 Pattern Fusion + Breakable Graph + USP Overlap
 import torch
 from mindiesd.compilation import CompilationConfig, MindieSDBackend
 from mindiesd.layers.usp import usp_attention
@@ -803,7 +803,7 @@ attn_out = usp_attention(
       zh: `Wan2.1/2.2 全栈加速（8× A2 实测最高 11.26× 综合提速）：CFG=2 × Ulysses=4 + RainFusion ${is950 ? 'rf_v3 MXFP4' : 'rf_v2（80% 稀疏）'} + AttentionCache。`,
     },
     activeLayers: ['compile', 'quant', 'sparse', 'cache', 'parallel', 'kernels', 'hardware'],
-    code: `# MindIE SD ${ver} — Wan2.1/2.2 Full-Stack Acceleration (860.2s -> 76.4s on 8x A2)
+    code: `# MindIE SD ${ver}: Wan2.1/2.2 Full-Stack Acceleration (860.2s -> 76.4s on 8x A2)
 from mindiesd import CacheAgent, CacheConfig, sparse_attention
 
 # 1. Cross-step AttentionCache (1.66x single-card E2E gain)

@@ -27,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const pypiVersion = usePypiVersion();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -45,7 +45,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'benchmarks', label: lang === 'en' ? 'Performance' : '性能', target: '#/#benchmarks' },
     { id: 'models', label: lang === 'en' ? 'Models' : '模型', target: '#/#models' },
     { id: 'research', label: lang === 'en' ? 'Research' : '论文', target: '#/#research' },
-    { id: 'blog', label: lang === 'en' ? `Blog` : `博客`, target: '#/blog', count: blogCount },
+    {
+      id: 'blog',
+      label: lang === 'en' ? `Blog (${blogCount})` : `博客 (${blogCount})`,
+      target: '#/blog',
+    },
   ];
 
   const handleLink = (target: string) => {
@@ -56,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className={`msd-header ${scrolled || mobileOpen ? 'is-scrolled' : ''}`}>
       <div className="msd-wrap msd-header-inner">
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
+        <div className="msd-brand-group">
           <a
             className="msd-brand"
             href="#/"
@@ -65,33 +69,46 @@ export const Navbar: React.FC<NavbarProps> = ({
               handleLink('#/');
             }}
           >
-            <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
               <rect
                 x="1"
                 y="1"
                 width="30"
                 height="30"
-                rx="8"
-                fill={theme === 'dark' ? '#1C1C1F' : '#1D1D1F'}
+                rx="7"
+                fill={theme === 'dark' ? '#000000' : '#FFFFFF'}
+                stroke={theme === 'dark' ? 'rgba(255, 255, 255, 0.18)' : 'rgba(0, 0, 0, 0.12)'}
+                strokeWidth="1.2"
               />
               <path
                 d="M6.4 23.2V8.8H10l4.2 6.7 4.2-6.7H22v14.4h-3.3v-8.4l-4.5 7.1-4.5-7.1v8.4H6.4z"
-                fill="#E0242A"
+                fill={theme === 'dark' ? '#F04449' : '#C91A21'}
               />
-              <rect x="23.4" y="8.6" width="3.2" height="3.2" rx="0.6" fill="#FF453A" />
+              <rect
+                x="23.4"
+                y="8.6"
+                width="3.2"
+                height="3.2"
+                rx="0.6"
+                fill={theme === 'dark' ? '#F04449' : '#C91A21'}
+              />
             </svg>
             <span>MindIE SD</span>
           </a>
 
           <a
-            className="msd-pypi-pill msd-mono"
+            className="msd-pypi-link"
             href={REPO_LINKS.pypi}
             target="_blank"
             rel="noreferrer"
-            title={lang === 'en' ? `Latest release on PyPI (v${pypiVersion})` : `查看 PyPI 最新版本 (v${pypiVersion})`}
+            title={
+              lang === 'en'
+                ? `View latest MindIE SD release v${pypiVersion} on PyPI`
+                : `前往 PyPI 查看 MindIE SD 最新版本 v${pypiVersion}`
+            }
           >
             <span>v{pypiVersion}</span>
-            <ArrowUpRight size={11} />
+            <ArrowUpRight size={14} />
           </a>
         </div>
 
@@ -116,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             className="msd-icon-btn"
             onClick={onToggleLang}
-            title="Switch Language"
+            title={lang === 'en' ? 'Switch to Chinese' : '切换为英文'}
           >
             {lang === 'en' ? '中文' : 'EN'}
           </button>
@@ -125,9 +142,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             className="msd-icon-btn"
             onClick={onToggleTheme}
-            aria-label="Toggle color theme"
+            aria-label={lang === 'en' ? 'Toggle color theme' : '切换明暗主题'}
           >
-            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
           <a
@@ -137,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             rel="noreferrer"
           >
             <span>{lang === 'en' ? 'Docs' : '文档'}</span>
-            <ExternalLink size={11} />
+            <ExternalLink size={13} />
           </a>
 
           <button
@@ -145,16 +162,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="msd-btn msd-btn-primary msd-btn-sm msd-desktop-only"
             onClick={() => handleLink('#/#playground')}
           >
-            {lang === 'en' ? 'Get Started' : '快速开始'}
+            {lang === 'en' ? 'Get started' : '快速开始'}
           </button>
 
           <button
             type="button"
             className="msd-icon-btn msd-mobile-toggle"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={lang === 'en' ? 'Toggle menu' : '展开导航菜单'}
           >
-            {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
@@ -171,29 +188,26 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>{item.label}</span>
           </button>
         ))}
-        <div style={{ display: 'flex', gap: '0.6rem', marginTop: '0.75rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '0.85rem' }}>
           <button
             type="button"
             className="msd-btn msd-btn-primary msd-btn-sm"
-            style={{ flex: 1, height: '38px' }}
+            style={{ flex: 1, height: '40px' }}
             onClick={() => handleLink('#/#playground')}
           >
-            {lang === 'en' ? 'Get Started' : '快速开始'}
+            {lang === 'en' ? 'Get started' : '快速开始'}
           </button>
           <a
-            className="msd-btn msd-btn-secondary msd-btn-sm"
-            style={{ height: '38px' }}
+            className="msd-text-link"
             href={REPO_LINKS.gitcode}
             target="_blank"
             rel="noreferrer"
           >
-            GitCode
+            <span>GitCode</span>
+            <ArrowUpRight size={14} />
           </a>
         </div>
       </div>
-
-      {/* Quiet static hairline gradient fade — zero flashing or glare */}
-      <div className="msd-header-seam" aria-hidden="true" />
     </header>
   );
 };

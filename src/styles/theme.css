@@ -1,86 +1,97 @@
 /* ==========================================================================
-   MindIE SD — Apple Pro Silicon & Dieter Rams ("Less, but better") System
-   Principles: Deference · Structural Restraint · Two-Tone SF Pro Hierarchy
-               Surface Luminance Grouping · Intentional Stillness
+   MindIE SD: Optical Lithography & Ascend Silicon Design System
+   Two font families (Plus Jakarta Sans + JetBrains Mono for code/CLI only),
+   strict 3-size body scale (+ 1 compact table step, >= 13px floor everywhere),
+   borderless top hero bleed, hairline architecture, WCAG AA contrast.
    ========================================================================== */
 
 :root {
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
-  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    monospace;
+  --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Apple Pro Dark Mode (True Obsidian + Layered Space-Gray Luminance) */
+  /* Typography Scale: Hero + Brand exempt; Body strictly 3 steps (+ dense data table step) */
+  --text-hero: clamp(2.85rem, 6.1vw, 5.1rem);
+  --text-brand: 1.1875rem; /* 19px */
+  --text-heading: clamp(1.75rem, 3.1vw, 2.5rem);
+  --text-body: 1rem; /* 16px: all prose, lists, subtitles, bold h3 */
+  --text-sm: 0.875rem; /* 14px: nav, labels, buttons, captions, metadata */
+  --text-data: 0.8125rem; /* 13px: dense multi-column data tables & code blocks */
+
+  /* Dark Mode (Default): True Obsidian + Neutral Space-Gray Luminance */
   --bg: #000000;
   --bg-band: #0a0a0c;
   --bg-surface: #121214;
   --bg-surface-hover: #17171a;
   --bg-surface-2: #1c1c1f;
   --bg-code: #0d0d10;
-  --bg-glass: rgba(16, 16, 18, 0.74);
 
-  /* Two-Tone Optical Ink (HIG calibrated to prevent pure-white blooming) */
+  /* Calibrated Neutral Optical Ink (WCAG AA >= 4.5:1) */
   --fg-strong: #f5f5f7;
   --fg: #e5e5ea;
-  --fg-secondary: #a1a1a6;
-  --fg-muted: #86868b;
-  --fg-dim: #5c5c61;
+  --fg-secondary: #b8b8be;
+  --fg-muted: #98989f;
+  --fg-dim: #7c7c84;
 
-  /* Single Calibrated Accent — Ascend Crimson (Apple Dark System Red) */
-  --accent: #ff3b30;
-  --accent-solid: #d92329;
+  /* Single Deliberate Accent: Unified Ascend Crimson */
+  --accent: #f04449;
+  --accent-btn: #d92329;
   --accent-hover: #ea2d33;
-  --accent-text: #ff453a;
-  --accent-tint: rgba(255, 69, 58, 0.11);
-  --accent-border: rgba(255, 69, 58, 0.28);
+  --accent-text: #f04449;
+  --accent-tint: rgba(240, 68, 73, 0.13);
+  --accent-border: rgba(240, 68, 73, 0.32);
 
-  /* Hairline Machined Aluminum Seams */
-  --hairline: rgba(255, 255, 255, 0.085);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
-  --specular: rgba(255, 255, 255, 0.055);
-  --softbox: rgba(255, 255, 255, 0.045);
-  --softbox-warm: rgba(217, 35, 41, 0.085);
+  /* Isolated External Identity: Ascend/FlashGen Sister Repository (Warm Amber, Zero Purple) */
+  --sister-accent: #f59e0b;
+  --sister-text: #fbbf24;
+  --sister-tint: rgba(245, 158, 11, 0.1);
+  --sister-border: rgba(245, 158, 11, 0.3);
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
+  /* Architectural Hairlines */
+  --hairline: rgba(255, 255, 255, 0.095);
+  --hairline-strong: rgba(255, 255, 255, 0.19);
+  --surface-highlight: rgba(255, 255, 255, 0.045);
 
-  --wrap: 1120px;
-  --header-h: 56px;
-  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --wrap: 1200px;
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Apple Authentic Light Mode (#FFFFFF + #F5F5F7 + #1D1D1F) */
+/* Light Mode: Crisp Pure White + Neutral Mist */
 html.light {
   --bg: #ffffff;
   --bg-band: #f5f5f7;
-  --bg-surface: #f5f5f7;
-  --bg-surface-hover: #ededf0;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f0f0f3;
   --bg-surface-2: #e8e8ed;
-  --bg-code: #141417;
-  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-code: #f5f5f7;
 
   --fg-strong: #1d1d1f;
   --fg: #1d1d1f;
   --fg-secondary: #424245;
-  --fg-muted: #6e6e73;
-  --fg-dim: #86868b;
+  --fg-muted: #636368;
+  --fg-dim: #73737a;
 
-  --accent: #c91c22;
-  --accent-solid: #c91c22;
-  --accent-hover: #b3171d;
-  --accent-text: #c91c22;
-  --accent-tint: rgba(201, 28, 34, 0.08);
-  --accent-border: rgba(201, 28, 34, 0.24);
+  --accent: #c91a21;
+  --accent-btn: #c91a21;
+  --accent-hover: #ae141a;
+  --accent-text: #c91a21;
+  --accent-tint: rgba(201, 26, 33, 0.08);
+  --accent-border: rgba(201, 26, 33, 0.26);
 
-  --hairline: rgba(0, 0, 0, 0.08);
-  --hairline-strong: rgba(0, 0, 0, 0.16);
-  --specular: rgba(0, 0, 0, 0.03);
-  --softbox: rgba(0, 0, 0, 0.025);
-  --softbox-warm: rgba(201, 28, 34, 0.045);
+  --sister-accent: #b45309;
+  --sister-text: #92400e;
+  --sister-tint: rgba(180, 83, 9, 0.08);
+  --sister-border: rgba(180, 83, 9, 0.26);
+
+  --hairline: rgba(0, 0, 0, 0.085);
+  --hairline-strong: rgba(0, 0, 0, 0.17);
+  --surface-highlight: rgba(0, 0, 0, 0.03);
 }
 
 /* ==========================================================================
@@ -97,6 +108,7 @@ html {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -107,7 +119,8 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--fg);
-  line-height: 1.5;
+  font-size: var(--text-body);
+  line-height: 1.6;
   overflow-x: clip;
 }
 
@@ -126,52 +139,15 @@ img {
   display: block;
 }
 
-/* Cinematic Dark-Studio Softbox Shell — Sculpted Depth Without Clutter */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
 .msd-shell {
   position: relative;
   min-height: 100vh;
-  padding-top: var(--header-h);
-  background:
-    radial-gradient(1080px 580px at 50% -120px, rgba(224, 36, 42, 0.16), transparent 64%),
-    radial-gradient(760px 440px at 18% 12%, rgba(99, 102, 241, 0.08), transparent 62%),
-    radial-gradient(760px 440px at 84% 16%, rgba(255, 107, 74, 0.09), transparent 62%),
-    var(--bg);
-}
-
-html.light .msd-shell {
-  background:
-    radial-gradient(1000px 520px at 50% -140px, rgba(201, 28, 34, 0.075), transparent 65%),
-    radial-gradient(700px 400px at 82% 10%, rgba(99, 102, 241, 0.045), transparent 60%),
-    var(--bg);
-}
-
-/* Subtle dot-matrix texture restricted strictly behind hero top */
-.msd-hero {
-  position: relative;
-  padding: 58px 0 96px;
-}
-
-.msd-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 540px;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 68% 72% at 50% 24%, #000 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 24%, #000 0%, transparent 78%);
-  opacity: 0.45;
-}
-
-html.light .msd-hero::before {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
-  opacity: 0.35;
-}
-
-.msd-hero > .msd-wrap {
-  position: relative;
-  z-index: 1;
+  background: var(--bg);
 }
 
 .msd-wrap {
@@ -190,8 +166,13 @@ html.light .msd-hero::before {
   font-variant-numeric: tabular-nums;
 }
 
+.msd-nowrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 /* ==========================================================================
-   Pinned Frosted-Glass Apple Header (Quiet, Translucent, Scroll-Adaptive)
+   Header: Borderless Over Hero at y = 0, Clean Frosted Separation on Scroll
    ========================================================================== */
 .msd-header {
   position: fixed;
@@ -200,67 +181,24 @@ html.light .msd-hero::before {
   right: 0;
   z-index: 80;
   min-height: var(--header-h);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 100%);
+  background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background 0.4s var(--ease-apple), border-color 0.4s var(--ease-apple),
-    backdrop-filter 0.4s var(--ease-apple), box-shadow 0.4s var(--ease-apple);
-}
-
-html.light .msd-header {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0) 100%);
+  transition: background-color 0.24s var(--ease-out), border-color 0.24s var(--ease-out),
+    backdrop-filter 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
 }
 
 .msd-header.is-scrolled {
-  background: linear-gradient(
-    180deg,
-    rgba(20, 20, 22, 0.84) 0%,
-    rgba(14, 14, 16, 0.72) 100%
-  );
-  backdrop-filter: saturate(180%) blur(22px);
-  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  background: rgba(12, 12, 14, 0.84);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom-color: var(--hairline);
-  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.8);
 }
 
 html.light .msd-header.is-scrolled {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(248, 248, 250, 0.78) 100%
-  );
+  background: rgba(255, 255, 255, 0.88);
   border-bottom-color: var(--hairline);
-  box-shadow: 0 4px 20px -12px rgba(0, 0, 0, 0.12);
-}
-
-/* Subtle static architectural fade seam — zero flashing or moving glare */
-.msd-header-seam {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: -1px;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.16) 50%,
-    transparent 100%
-  );
-  opacity: 0;
-  transition: opacity 0.4s var(--ease-apple);
-}
-
-html.light .msd-header-seam {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.12) 50%,
-    transparent 100%
-  );
-}
-
-.msd-header.is-scrolled .msd-header-seam {
-  opacity: 1;
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.14);
 }
 
 .msd-header-inner {
@@ -271,23 +209,52 @@ html.light .msd-header-seam {
   gap: 1rem;
 }
 
+.msd-brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
 .msd-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: 0.98rem;
-  letter-spacing: -0.02em;
+  gap: 0.6rem;
+  font-size: var(--text-brand);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--fg-strong);
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.msd-brand-ver {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  color: var(--fg-muted);
+/* Interactive live PyPI link (>= 14px, crisp underlined/interactive control) */
+.msd-pypi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out),
+    transform 0.18s var(--ease-out);
+}
+
+.msd-pypi-link:hover {
+  background: rgba(225, 37, 43, 0.22);
+  border-color: var(--accent-text);
+  transform: translateY(-1px);
+}
+
+html.light .msd-pypi-link:hover {
+  background: rgba(201, 26, 33, 0.14);
 }
 
 .msd-nav {
@@ -299,16 +266,16 @@ html.light .msd-header-seam {
 .msd-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
-  padding: 0.36rem 0.72rem;
+  padding: 0.42rem 0.78rem;
   border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 450;
-  color: var(--fg-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-muted);
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
 }
 
 .msd-nav-link:hover {
@@ -317,37 +284,40 @@ html.light .msd-header-seam {
 
 .msd-nav-link.is-active {
   color: var(--fg-strong);
-  background: var(--specular);
-  font-weight: 550;
+  background: var(--surface-highlight);
+  font-weight: 600;
 }
 
 .msd-actions {
   display: flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.45rem;
+  flex-shrink: 0;
 }
 
 .msd-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.28rem;
-  height: 30px;
-  padding: 0 0.6rem;
+  gap: 0.3rem;
+  height: 36px;
+  padding: 0 0.72rem;
   border-radius: 999px;
   border: 1px solid var(--hairline);
   background: transparent;
   color: var(--fg-secondary);
-  font-size: 0.73rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease-out), border-color 0.18s var(--ease-out),
+    background-color 0.18s var(--ease-out);
 }
 
 .msd-icon-btn:hover {
   color: var(--fg-strong);
   border-color: var(--hairline-strong);
-  background: var(--specular);
+  background: var(--surface-highlight);
 }
 
 .msd-mobile-toggle {
@@ -359,88 +329,93 @@ html.light .msd-header-seam {
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
   background: var(--bg-surface);
-  padding: 0.9rem 1.5rem 1.2rem;
+  padding: 1rem 1.5rem 1.25rem;
 }
 
 /* ==========================================================================
-   Apple Pill Buttons & Inline Chevron Links
+   Buttons & Interactive Links (No Button Walls)
    ========================================================================== */
 .msd-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  height: 44px;
+  height: 46px;
   padding: 0 1.45rem;
   border-radius: 999px;
-  font-size: 0.94rem;
-  font-weight: 550;
+  font-size: var(--text-body);
+  font-weight: 600;
   letter-spacing: -0.01em;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease,
-    transform 0.22s var(--ease-apple);
   white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .msd-btn-sm {
-  height: 30px;
-  padding: 0 0.9rem;
-  font-size: 0.76rem;
+  height: 36px;
+  padding: 0 1rem;
+  font-size: var(--text-sm);
 }
 
 .msd-btn-primary {
-  background: var(--accent-solid);
+  background: var(--accent-btn);
   color: #ffffff;
 }
 
 .msd-btn-primary:hover {
   background: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
-.msd-btn-secondary {
-  background: var(--bg-surface-2);
-  color: var(--fg-strong);
-  border-color: var(--hairline);
-}
-
-.msd-btn-secondary:hover {
-  background: var(--bg-surface-hover);
-  border-color: var(--hairline-strong);
-}
-
-/* Apple Signature Text Action Link ("Engineering Blog ›") */
 .msd-link-action {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  font-size: 0.96rem;
-  font-weight: 500;
+  gap: 0.28rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--accent-text);
   background: none;
   border: none;
-  padding: 0.35rem 0.2rem;
+  padding: 0.2rem 0;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  transition: opacity 0.18s var(--ease-out), color 0.18s var(--ease-out);
 }
 
 .msd-link-action:hover {
-  opacity: 0.82;
+  opacity: 0.84;
 }
 
 .msd-link-action svg {
-  transition: transform 0.22s var(--ease-apple);
+  transition: transform 0.18s var(--ease-out);
 }
 
 .msd-link-action:hover svg {
   transform: translateX(3px);
 }
 
+.msd-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  transition: color 0.18s var(--ease-out);
+}
+
+.msd-text-link:hover {
+  color: var(--fg-strong);
+}
+
 /* ==========================================================================
-   Typography & Chapter Rhythm (Museum Breathing Room)
+   Chapter Rhythm & Strict Typography
    ========================================================================== */
 .msd-chapter {
-  padding: 112px 0;
+  padding: 96px 0;
 }
 
 .msd-chapter-band {
@@ -449,88 +424,112 @@ html.light .msd-header-seam {
   border-bottom: 1px solid var(--hairline);
 }
 
-.msd-eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--accent-text);
-  margin-bottom: 0.65rem;
+.msd-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.msd-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.msd-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .msd-h1 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 6.2vw, 4.95rem);
-  font-weight: 750;
-  line-height: 1.06;
-  letter-spacing: -0.04em;
+  font-size: var(--text-hero);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.042em;
+  color: var(--fg-strong);
+  text-wrap: balance;
+}
+
+.msd-h1-brand {
+  display: block;
+  font-size: clamp(2.9rem, 5.8vw, 4.85rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   color: var(--fg-strong);
 }
 
-.dark .msd-h1-metal {
-  background: linear-gradient(180deg, #ffffff 22%, #c8c8d0 100%);
+.dark .msd-h1-brand {
+  background: linear-gradient(180deg, #ffffff 22%, #c9d0dc 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.msd-h1-tagline {
+  display: block;
+  margin-top: 0.42rem;
+  font-size: clamp(1.55rem, 3.1vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  color: var(--fg-secondary);
+}
+
 .msd-h2 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+  font-size: var(--text-heading);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.032em;
   color: var(--fg-strong);
-}
-
-.msd-section-sub {
-  margin: 0.6rem 0 0;
-  font-size: clamp(0.96rem, 1.35vw, 1.08rem);
-  line-height: 1.55;
-  font-weight: 400;
-  color: var(--fg-muted);
-}
-
-.msd-bento-desc {
-  margin: 0.32rem 0 0;
-  font-size: 0.9rem;
-  line-height: 1.52;
-  font-weight: 400;
-  color: var(--fg-muted);
+  text-wrap: balance;
 }
 
 .msd-h3 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 650;
-  line-height: 1.25;
-  letter-spacing: -0.022em;
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   color: var(--fg-strong);
 }
 
-/* Apple Signature Two-Tone Muted Clause */
-.msd-muted {
+.msd-section-sub {
+  margin: 0.65rem 0 0;
+  font-size: var(--text-body);
+  line-height: 1.6;
   color: var(--fg-muted);
+  max-width: 62ch;
 }
 
-.msd-subhead {
-  margin: 1.2rem auto 0;
-  font-size: clamp(1.06rem, 1.8vw, 1.32rem);
-  font-weight: 450;
+.msd-body-copy {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--fg-muted);
+  max-width: 65ch;
+}
+
+.msd-meta-line {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
   line-height: 1.45;
-  letter-spacing: -0.012em;
-  color: var(--fg-muted);
-  max-width: 640px;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Weighted Inertial Reveal (No Blur Lag, Zero Bounce) */
+/* Weighted Inertial Reveal (Hero never uses Reveal so first paint is immediate) */
 .msd-reveal {
   opacity: 0.01;
-  transform: translateY(18px);
-  transition: opacity 0.72s var(--ease-apple), transform 0.72s var(--ease-apple);
+  transform: translateY(16px);
+  transition: opacity 0.56s var(--ease-out), transform 0.56s var(--ease-out);
 }
 
 .msd-reveal.is-visible {
@@ -539,130 +538,122 @@ html.light .msd-header-seam {
 }
 
 /* ==========================================================================
-   Hero Stage Bezel + Sculpted Glass Telemetry Deck
+   Hero: Optical Silicon Bleed to y = 0 + Monumental Centered Display + Live Stage
    ========================================================================== */
+.msd-hero {
+  position: relative;
+  padding: calc(var(--header-h) + 40px) 0 72px;
+  overflow: hidden;
+  background:
+    radial-gradient(960px 460px at 50% -60px, rgba(225, 37, 43, 0.16), transparent 68%),
+    radial-gradient(640px 320px at 50% 0%, rgba(255, 255, 255, 0.045), transparent 70%),
+    var(--bg);
+}
+
+html.light .msd-hero {
+  background:
+    radial-gradient(920px 440px at 50% -80px, rgba(201, 26, 33, 0.09), transparent 68%),
+    radial-gradient(620px 300px at 50% 0%, rgba(16, 19, 24, 0.03), transparent 70%),
+    var(--bg);
+}
+
+/* Precision wafer lithography reticle lines subtly fading behind the hero top */
+.msd-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 520px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 72% 76% at 50% 18%, #000 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 18%, #000 0%, transparent 76%);
+}
+
+html.light .msd-hero::before {
+  background-image:
+    linear-gradient(to right, rgba(16, 19, 24, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 19, 24, 0.055) 1px, transparent 1px);
+}
+
+.msd-hero > .msd-wrap {
+  position: relative;
+  z-index: 1;
+}
+
 .msd-hero-header {
   text-align: center;
-  max-width: 820px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
-.msd-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.48rem;
-  padding: 0.32rem 0.85rem;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 550;
-  letter-spacing: 0.06em;
-  color: var(--fg-secondary);
-  margin-bottom: 1.25rem;
-}
-
-html.light .msd-hero-badge {
-  background: #f5f5f7;
-  border-color: rgba(0, 0, 0, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.msd-hero-badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--accent-text);
-  box-shadow: 0 0 8px var(--accent-text);
+.msd-hero-sub {
+  margin: 1.25rem auto 0;
+  font-size: var(--text-body);
+  line-height: 1.62;
+  color: var(--fg-muted);
+  max-width: 56ch;
 }
 
 .msd-hero-actions {
-  margin-top: 2rem;
+  margin-top: 1.85rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
-.msd-btn-primary {
-  background: linear-gradient(180deg, #eb2f35 0%, #c91c22 100%);
-  color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 28px -10px rgba(224, 36, 42, 0.65);
-}
-
-.msd-btn-primary:hover {
-  background: linear-gradient(180deg, #f73b41 0%, #d92329 100%);
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 14px 34px -10px rgba(224, 36, 42, 0.78);
-}
-
-.msd-install-pill {
-  margin-top: 1.25rem;
+.msd-install-cmd {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.38rem 0.9rem;
+  gap: 0.55rem;
+  height: 46px;
+  padding: 0 1.1rem;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  background: var(--bg-surface);
   border: 1px solid var(--hairline-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: var(--text-sm);
   color: var(--fg-secondary);
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+  transition: border-color 0.18s var(--ease-out), color 0.18s var(--ease-out),
+    background-color 0.18s var(--ease-out);
 }
 
-.msd-install-pill:hover {
-  border-color: rgba(255, 255, 255, 0.28);
+.msd-install-cmd:hover {
+  border-color: var(--fg-muted);
   color: var(--fg-strong);
+  background: var(--bg-surface-hover);
 }
 
-/* Pro Display XDR Floating Titanium Bezel */
+/* ==========================================================================
+   Calibrated Cinema Reference Monitor: Live MiniMax-H3 Split-Video Compare
+   ========================================================================== */
 .msd-stage-wrap {
-  margin-top: 2.25rem;
-  will-change: transform;
-  transition: transform 0.14s linear;
-}
-
-.msd-stage-bezel {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 6px;
-  border-radius: 28px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.04) 48%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  box-shadow:
-    0 44px 110px -34px rgba(0, 0, 0, 0.92),
-    0 24px 70px -30px rgba(217, 35, 41, 0.24);
-}
-
-html.light .msd-stage-bezel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(228, 228, 232, 0.9));
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 34px 80px -28px rgba(0, 0, 0, 0.18);
+  margin: 2.5rem auto 0;
+  max-width: 1020px;
 }
 
 .msd-stage-frame {
-  border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--hairline-strong);
+  background: #050608;
   overflow: hidden;
+  box-shadow: 0 36px 90px -36px rgba(0, 0, 0, 0.85);
 }
 
-/* Clean Interactive Split Compare (Machined Silver Hairline — Not Neon) */
+html.light .msd-stage-frame {
+  box-shadow: 0 28px 72px -30px rgba(16, 19, 24, 0.24);
+}
+
 .msd-compare-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 8.5;
+  aspect-ratio: 1344 / 768;
   background: #000000;
   overflow: hidden;
   cursor: ew-resize;
@@ -692,43 +683,44 @@ html.light .msd-stage-bezel {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.38) 0%,
-    transparent 24%,
-    transparent 74%,
-    rgba(0, 0, 0, 0.56) 100%
+    rgba(0, 0, 0, 0.52) 0%,
+    transparent 20%,
+    transparent 82%,
+    rgba(0, 0, 0, 0.42) 100%
   );
 }
 
-.msd-stage-badge {
+/* Borderless optical corner legends (no pill/badge chrome over footage) */
+.msd-stage-label {
   position: absolute;
-  top: 1.1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.36rem 0.78rem;
-  border-radius: 999px;
-  background: rgba(18, 18, 20, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: #e5e5ea;
+  top: 1.15rem;
+  z-index: 3;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  white-space: nowrap;
 }
 
-.msd-stage-badge strong {
-  color: #ffffff;
-  font-family: var(--font-mono);
+.msd-stage-label.is-left {
+  left: 1.35rem;
+}
+
+.msd-stage-label.is-right {
+  right: 1.35rem;
+  color: #ff8084;
 }
 
 .msd-compare-divider {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1px;
+  width: 2px;
   transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.55);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.65);
   pointer-events: none;
   z-index: 4;
 }
@@ -738,42 +730,38 @@ html.light .msd-stage-bezel {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #1d1d1f;
+  background: rgba(255, 255, 255, 0.94);
+  color: #101318;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
 }
 
-.msd-compare-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0.85rem 1.35rem;
-  font-size: 0.78rem;
-  color: var(--fg-muted);
+/* ==========================================================================
+   Chapter 2: Sculpted Key Metrics Cards (Harmonized with Optical Lithography Palette)
+   ========================================================================== */
+.msd-proof-band {
+  padding: 52px 0;
+  background: var(--bg-band);
   border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
 }
 
-/* Sculpted Liquid-Glass Telemetry Deck (4 Hardware Instrument Cards) */
 .msd-metric-row {
-  margin-top: 2.25rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .msd-metric-card {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  padding: 1.45rem 1.4rem 1.35rem;
+  padding: 1.5rem 1.45rem 1.35rem;
   background: linear-gradient(
     165deg,
     rgba(255, 255, 255, 0.068) 0%,
@@ -787,12 +775,13 @@ html.light .msd-stage-bezel {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1rem;
-  transition: transform 0.3s var(--ease-apple), border-color 0.3s ease, box-shadow 0.3s ease;
+  gap: 1.15rem;
+  transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out),
+    box-shadow 0.24s var(--ease-out);
 }
 
 .msd-metric-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: rgba(255, 255, 255, 0.2);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
@@ -803,9 +792,9 @@ html.light .msd-stage-bezel {
   background:
     radial-gradient(260px 170px at 85% 0%, rgba(224, 36, 42, 0.24), transparent 72%),
     linear-gradient(165deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border-color: rgba(255, 91, 96, 0.28);
+  border-color: rgba(240, 68, 73, 0.3);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 160, 156, 0.28),
+    inset 0 1px 0 0 rgba(255, 160, 156, 0.26),
     0 22px 48px -26px rgba(217, 35, 41, 0.42);
 }
 
@@ -817,92 +806,139 @@ html.light .msd-metric-card {
     0 14px 32px -22px rgba(0, 0, 0, 0.16);
 }
 
-html.light .msd-metric-card.is-hero {
-  background:
-    radial-gradient(240px 150px at 90% 0%, rgba(201, 28, 34, 0.11), transparent 72%),
-    linear-gradient(180deg, #ffffff 0%, #faf6f6 100%);
-  border-color: rgba(201, 28, 34, 0.25);
+html.light .msd-metric-card:hover {
+  border-color: rgba(0, 0, 0, 0.17);
 }
 
-.msd-metric-tag {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+html.light .msd-metric-card.is-hero {
+  background:
+    radial-gradient(240px 150px at 90% 0%, rgba(201, 26, 33, 0.1), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #faf6f6 100%);
+  border-color: rgba(201, 26, 33, 0.25);
+}
+
+/* Cursor-Tracking Brushed-Aluminum Specular Sheen (Online Version Signature Detail) */
+.msd-specular-card {
+  --mx: -420px;
+  --my: -420px;
+}
+
+.msd-specular-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    460px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.085),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.32s var(--ease-out);
+  z-index: 0;
+}
+
+html.light .msd-specular-card::before {
+  background: radial-gradient(
+    460px circle at var(--mx) var(--my),
+    rgba(0, 0, 0, 0.038),
+    transparent 62%
+  );
+}
+
+.msd-specular-card:hover::before {
+  opacity: 1;
+}
+
+.msd-specular-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.msd-metric-meta {
+  font-size: var(--text-data);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.msd-metric-meta.is-accent {
+  color: var(--accent-text);
 }
 
 .msd-metric-num {
-  margin-top: 0.35rem;
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 3.6vw, 3rem);
-  font-weight: 750;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
+  margin-top: 0.45rem;
+  font-size: clamp(2.15rem, 3.4vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.042em;
+  line-height: 1.04;
   color: var(--fg-strong);
+  font-variant-numeric: tabular-nums;
 }
 
 .dark .msd-metric-num {
-  background: linear-gradient(180deg, #ffffff 15%, #b8b8c2 100%);
+  background: linear-gradient(180deg, #ffffff 18%, #bcc3d0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .msd-metric-num.is-accent {
-  background: linear-gradient(135deg, #ff7a6b 0%, #ff3b30 48%, #d92329 100%);
+  background: linear-gradient(135deg, #ff7e82 0%, #ff474d 48%, #d92027 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .msd-metric-label {
-  margin-top: 0.32rem;
-  font-size: 0.84rem;
-  font-weight: 500;
+  margin-top: 0.4rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
   color: var(--fg-secondary);
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .msd-metric-foot {
-  padding-top: 0.72rem;
+  padding-top: 0.78rem;
   border-top: 1px solid var(--hairline);
+}
+
+.msd-metric-foot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .msd-mini-gauge {
   height: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-2);
   overflow: hidden;
-  margin-top: 0.4rem;
-}
-
-html.light .msd-mini-gauge {
-  background: rgba(0, 0, 0, 0.08);
+  margin-top: 0.5rem;
 }
 
 .msd-mini-gauge-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #d92329 0%, #ff7a6b 100%);
+  background: linear-gradient(90deg, var(--accent) 0%, #ff7e82 100%);
 }
 
 .msd-mini-blocks {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   gap: 3px;
-  margin-top: 0.42rem;
+  margin-top: 0.5rem;
 }
 
 .msd-mini-blocks span {
   height: 5px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-html.light .msd-mini-blocks span {
-  background: rgba(0, 0, 0, 0.09);
+  background: var(--bg-surface-2);
 }
 
 .msd-mini-blocks span.is-on {
@@ -910,23 +946,24 @@ html.light .msd-mini-blocks span {
 }
 
 /* ==========================================================================
-   Sculpted Glass Bento Cards (Titanium Rim + Subtle Studio Specular)
+   Chapter 3: Single-Layer Sculpted Asymmetric Bento Cards (Zero Nested Boxes)
    ========================================================================== */
-.msd-bento-grid {
-  margin-top: 2.75rem;
+.msd-arch-matrix {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
 }
 
-.msd-bento-span-2 {
-  grid-column: span 2;
-}
-
-.msd-surface-card {
+.msd-arch-panel {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  cursor: pointer;
   background: linear-gradient(
     165deg,
     rgba(255, 255, 255, 0.058) 0%,
@@ -937,18 +974,53 @@ html.light .msd-mini-blocks span {
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.13),
     0 24px 56px -30px rgba(0, 0, 0, 0.92);
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
+  transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out),
+    box-shadow 0.24s var(--ease-out);
   min-width: 0;
-  transition: transform 0.3s var(--ease-apple), border-color 0.3s ease, box-shadow 0.3s ease;
-  --mx: -400px;
-  --my: -400px;
 }
 
-html.light .msd-surface-card {
+.msd-arch-panel:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.19);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 28px 60px -28px rgba(0, 0, 0, 0.96);
+}
+
+.msd-arch-panel:hover .msd-sparse-sq.is-active {
+  opacity: 0.96;
+  background: var(--accent);
+}
+
+.msd-arch-panel:hover .msd-quant-stem.is-peak {
+  filter: brightness(1.14);
+}
+
+.msd-arch-panel.is-span-7 {
+  grid-column: span 7;
+  background:
+    radial-gradient(460px 260px at 92% 0%, rgba(224, 36, 42, 0.18), transparent 68%),
+    linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.065) 0%,
+      rgba(255, 255, 255, 0.016) 100%
+    );
+  border-color: rgba(240, 68, 73, 0.28);
+}
+
+.msd-arch-panel.is-span-5 {
+  grid-column: span 5;
+}
+
+.msd-arch-panel.is-span-5-left {
+  grid-column: span 5;
+}
+
+.msd-arch-panel.is-span-7-right {
+  grid-column: span 7;
+}
+
+html.light .msd-arch-panel {
   background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
   border-color: rgba(0, 0, 0, 0.085);
   box-shadow:
@@ -956,137 +1028,57 @@ html.light .msd-surface-card {
     0 18px 40px -28px rgba(0, 0, 0, 0.16);
 }
 
-.msd-surface-card.is-featured-glow {
-  background:
-    radial-gradient(460px 260px at 92% 0%, rgba(224, 36, 42, 0.18), transparent 68%),
-    linear-gradient(165deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.016) 100%);
-  border-color: rgba(255, 91, 96, 0.24);
-}
-
-html.light .msd-surface-card.is-featured-glow {
-  background:
-    radial-gradient(420px 240px at 92% 0%, rgba(201, 28, 34, 0.085), transparent 68%),
-    linear-gradient(180deg, #ffffff 0%, #faf6f6 100%);
-  border-color: rgba(201, 28, 34, 0.22);
-}
-
-.msd-surface-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    480px circle at var(--mx) var(--my),
-    rgba(255, 255, 255, 0.075),
-    transparent 62%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-html.light .msd-surface-card::before {
-  background: radial-gradient(
-    480px circle at var(--mx) var(--my),
-    rgba(0, 0, 0, 0.035),
-    transparent 62%
-  );
-}
-
-.msd-surface-card:hover {
-  border-color: rgba(255, 255, 255, 0.19);
-  transform: translateY(-2px);
-}
-
-html.light .msd-surface-card:hover {
+html.light .msd-arch-panel:hover {
   border-color: rgba(0, 0, 0, 0.16);
 }
 
-.msd-surface-card:hover::before {
-  opacity: 1;
+html.light .msd-arch-panel.is-span-7 {
+  background:
+    radial-gradient(420px 240px at 92% 0%, rgba(201, 26, 33, 0.085), transparent 68%),
+    linear-gradient(180deg, #ffffff 0%, #faf6f6 100%);
+  border-color: rgba(201, 26, 33, 0.22);
 }
 
-.msd-surface-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-.msd-surface-card.is-clickable {
-  cursor: pointer;
-}
-
-/* Interactive Calm Illumination on Hover (No Flicker, Pure Response) */
-.msd-surface-card:hover .msd-sparse-sq.is-active {
-  opacity: 0.96;
-  background: #ff6961;
-  transition: background-color 0.35s ease, opacity 0.35s ease;
-}
-
-.msd-surface-card:hover .msd-quant-stem.is-peak {
-  filter: brightness(1.18);
-  transition: filter 0.35s ease;
-}
-
-.msd-bento-kicker {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--fg-muted);
-  letter-spacing: 0.01em;
-}
-
-.msd-bento-statement {
-  margin: 0.45rem 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.32rem, 2.2vw, 1.72rem);
-  font-weight: 650;
-  line-height: 1.22;
-  letter-spacing: -0.028em;
+.msd-arch-metric {
+  font-size: var(--text-heading);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   color: var(--fg-strong);
+  font-variant-numeric: tabular-nums;
 }
 
-.msd-bento-figure {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.4vw, 3.7rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  color: var(--fg-strong);
-}
-
-.msd-bento-figure.is-accent {
+.msd-arch-metric.is-accent {
   color: var(--accent-text);
 }
 
-.msd-bento-split {
+.msd-arch-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: 1.75rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
 }
 
-/* Quiet Precision Diagrams inside Bento (Intentional Stillness — Zero Blinking) */
-.msd-diagram-well {
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  border: 1px solid var(--hairline);
-  padding: 1.15rem 1.25rem;
-}
-
+/* Open typographic latency bars (no outer card box!) */
 .msd-compare-bars {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
 .msd-bar-item-head {
   display: flex;
   justify-content: space-between;
-  font-size: 0.78rem;
-  margin-bottom: 0.35rem;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+  margin-bottom: 0.4rem;
   color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .msd-bar-track {
-  height: 10px;
+  height: 8px;
   border-radius: 999px;
   background: var(--bg-surface-2);
   overflow: hidden;
@@ -1096,61 +1088,38 @@ html.light .msd-surface-card:hover {
   height: 100%;
   border-radius: 999px;
   background: var(--fg-dim);
-  transition: width 0.7s var(--ease-apple);
 }
 
 .msd-bar-fill.is-accent {
-  background: linear-gradient(90deg, #d92329 0%, #ff6b5b 100%);
-  box-shadow: 0 0 18px -2px rgba(224, 36, 42, 0.55);
+  background: var(--accent);
 }
 
-/* Quiet Static 8x8 Sparse Matrix */
-.msd-sparse-matrix {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 5px;
-  max-width: 210px;
-}
-
-.msd-sparse-sq {
-  aspect-ratio: 1;
-  border-radius: 4px;
-  background: var(--bg-surface-2);
-}
-
-.msd-sparse-sq.is-sink {
-  background: var(--accent-solid);
-}
-
-.msd-sparse-sq.is-active {
-  background: var(--fg-secondary);
-  opacity: 0.72;
-}
-
-/* Quiet Quantization Spectrum */
+/* Open quantization spectrum SVG/CSS diagram (no card cage) */
 .msd-quant-spectrum {
   position: relative;
-  height: 84px;
+  height: 92px;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 6px;
   align-items: end;
+  padding-top: 1.5rem;
 }
 
 .msd-quant-stem {
-  border-radius: 3px 3px 1px 1px;
+  border-radius: 3px 3px 0 0;
   background: var(--bg-surface-2);
+  transition: opacity 0.2s var(--ease-out);
 }
 
 .msd-quant-stem.is-peak {
-  background: var(--accent-solid);
+  background: var(--accent);
 }
 
 .msd-quant-rule {
   position: absolute;
   left: 0;
   right: 0;
-  top: 24%;
+  top: 26%;
   border-top: 1px dashed var(--accent-text);
   display: flex;
   justify-content: flex-end;
@@ -1159,41 +1128,193 @@ html.light .msd-surface-card:hover {
 .msd-quant-rule span {
   transform: translateY(-100%);
   padding-bottom: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-sm);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-text);
 }
 
-/* Quiet Architecture Nodes */
-.msd-arch-flow {
+/* Open 8x8 Spatiotemporal Block-Sparse Matrix */
+.msd-sparse-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.msd-sparse-matrix {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  width: 168px;
+  flex-shrink: 0;
+}
+
+.msd-sparse-sq {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--bg-surface-2);
+  transition: background-color 0.28s var(--ease-out), opacity 0.28s var(--ease-out);
+}
+
+.msd-sparse-sq.is-sink {
+  background: var(--accent);
+}
+
+.msd-sparse-sq.is-active {
+  background: var(--fg-secondary);
+  opacity: 0.72;
+}
+
+.msd-sparse-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.msd-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.msd-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Open 3-column compiler capabilities strip (hairline separated, not nested boxes) */
+.msd-compiler-cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.35rem;
+  gap: 1.25rem;
 }
 
-.msd-arch-node {
-  padding: 0.85rem 0.9rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--hairline);
+.msd-compiler-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
 
-.msd-arch-node-title {
+.msd-compiler-title {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--fg-strong);
 }
 
-.msd-arch-node-sub {
-  margin-top: 0.25rem;
-  font-size: 0.74rem;
+.msd-compiler-sub {
+  font-size: var(--text-sm);
   color: var(--fg-muted);
+  line-height: 1.45;
 }
 
 /* ==========================================================================
-   Segmented Control (Authentic Apple Pill Switcher)
+   Chapter 4: Standalone External Sister Repository (Ascend/FlashGen)
+   Brushed titanium slab + restrained warm-amber edge — unmistakably a separate repo!
+   ========================================================================== */
+.msd-sister-band {
+  padding: 64px 0;
+}
+
+.msd-sister-repo {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.55fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem 2.75rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--sister-accent);
+  background:
+    radial-gradient(520px 260px at 0% 0%, var(--sister-tint), transparent 72%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.058) 0%, rgba(255, 255, 255, 0.016) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 22px 52px -30px rgba(0, 0, 0, 0.85);
+}
+
+html.light .msd-sister-repo {
+  border-color: rgba(0, 0, 0, 0.1);
+  border-left: 4px solid var(--sister-accent);
+  background:
+    radial-gradient(520px 260px at 0% 0%, var(--sister-tint), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+  box-shadow: 0 16px 36px -24px rgba(0, 0, 0, 0.12);
+}
+
+.msd-sister-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--sister-text);
+  margin-bottom: 0.7rem;
+  transition: opacity 0.18s var(--ease-out);
+}
+
+.msd-sister-source:hover {
+  opacity: 0.82;
+}
+
+.msd-sister-specs {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.5rem;
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.msd-sister-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-left: 2rem;
+  border-left: 1px solid var(--hairline);
+}
+
+.msd-sister-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 46px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: #101318;
+  background: var(--sister-text);
+  white-space: nowrap;
+  transition: opacity 0.18s var(--ease-out), transform 0.18s var(--ease-out);
+}
+
+html.light .msd-sister-cta {
+  color: #ffffff;
+  background: var(--sister-accent);
+}
+
+.msd-sister-cta:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Segmented Control (Connected Non-Button Mode Selector)
    ========================================================================== */
 .msd-segmented {
   display: inline-flex;
@@ -1208,16 +1329,21 @@ html.light .msd-surface-card:hover {
 }
 
 .msd-seg-pill {
-  padding: 0.42rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 0.95rem;
   border-radius: 999px;
   border: none;
   background: transparent;
   color: var(--fg-secondary);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 500;
+  line-height: 1;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
 }
 
 .msd-seg-pill:hover {
@@ -1231,67 +1357,92 @@ html.light .msd-surface-card:hover {
 }
 
 /* ==========================================================================
-   Benchmarks, Visual Strip & Composer Studio
+   Tables (Architectural Hairlines, Compact Desktop Fit, Zero Clipping)
    ========================================================================== */
-.msd-bench-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-}
-
-.msd-bench-row {
-  display: grid;
-  grid-template-columns: 220px 1fr 124px;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.msd-demo-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.msd-demo-card {
-  margin: 0;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  border: 1px solid var(--hairline);
-  overflow: hidden;
-}
-
-.msd-demo-card.is-featured {
-  border-color: var(--accent-border);
-}
-
-.msd-demo-media {
-  aspect-ratio: 16 / 10;
-  background: #000000;
-  overflow: hidden;
-}
-
-.msd-demo-media img {
+.msd-table-wrap {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  overflow-x: auto;
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
 }
 
-.msd-demo-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.85rem 1rem;
-  font-size: 0.8rem;
+.msd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Terminal Code Window (macOS Studio Aesthetic) */
+.msd-table th {
+  text-align: left;
+  height: 44px;
+  padding: 0 0.85rem;
+  font-size: var(--text-data);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--fg-muted);
+  border-bottom: 1px solid var(--hairline-strong);
+  background: var(--bg-band);
+  white-space: nowrap;
+}
+
+.msd-table td {
+  padding: 0.88rem 0.85rem;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--fg-secondary);
+  vertical-align: middle;
+}
+
+.msd-table tbody tr:hover td {
+  background: var(--surface-highlight);
+}
+
+.msd-table tr:last-child td {
+  border-bottom: none;
+}
+
+.msd-table-compact th,
+.msd-table-compact td {
+  padding: 0.85rem 0.68rem;
+  font-size: var(--text-data);
+}
+
+.msd-table-compact th:first-child,
+.msd-table-compact td:first-child {
+  padding-left: 1.15rem;
+}
+
+.msd-table-compact th:last-child,
+.msd-table-compact td:last-child {
+  padding-right: 1.15rem;
+}
+
+.msd-speedup-cell {
+  font-weight: 700;
+  color: var(--fg-strong);
+}
+
+.msd-speedup-cell.is-top {
+  color: var(--accent-text);
+}
+
+/* ==========================================================================
+   Code Window (Clean Technical Frame, Zero Fake macOS Traffic-Light Dots)
+   ========================================================================== */
 .msd-code-window {
   border-radius: var(--radius-lg);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   background: var(--bg-code);
   overflow: hidden;
   min-width: 0;
   max-width: 100%;
+}
+
+html.light .msd-code-window {
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 28px -22px rgba(0, 0, 0, 0.14);
 }
 
 .msd-code-header {
@@ -1299,58 +1450,83 @@ html.light .msd-surface-card:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.72rem 1.1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.025);
+  padding: 0.78rem 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #a1a1a6;
+  font-size: var(--text-data);
+  color: #b4bccb;
 }
 
-.msd-window-dots {
+html.light .msd-code-header {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+  background: #ebebef;
+  color: #52525b;
+}
+
+.msd-code-copy {
   display: inline-flex;
-  gap: 6px;
-  margin-right: 0.5rem;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f6f8;
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
+  font-size: var(--text-data);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
 
-.msd-window-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+.msd-code-copy:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+html.light .msd-code-copy {
+  border-color: rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+html.light .msd-code-copy:hover {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.28);
 }
 
 .msd-code-pre {
   margin: 0;
-  padding: 1.25rem 1.35rem;
+  padding: 1.35rem 1.45rem;
   overflow-x: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.65;
-  color: #e5e5ea;
+  font-size: var(--text-data);
+  line-height: 1.68;
+  color: #e2e5ec;
+}
+
+html.light .msd-code-pre {
+  color: #1d1d1f;
+}
+
+.msd-composer-footer {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 /* ==========================================================================
-   Ecosystem Logo Marquee & Spec-Sheet Table
+   Ecosystem Marquee & Search Control
    ========================================================================== */
 .msd-eco-block {
-  margin-bottom: 3.5rem;
-  padding: 1.75rem 0 2rem;
+  margin-bottom: 3rem;
+  padding: 1.5rem 0;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
-}
-
-.msd-eco-label {
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-  margin-bottom: 1.3rem;
 }
 
 @keyframes msdLogoMarquee {
@@ -1366,16 +1542,16 @@ html.light .msd-surface-card:hover {
   position: relative;
   overflow: hidden;
   width: 100%;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
 .msd-logo-track {
   display: flex;
   align-items: center;
   width: max-content;
-  gap: 14px;
-  animation: msdLogoMarquee 36s linear infinite;
+  gap: 2.25rem;
+  animation: msdLogoMarquee 38s linear infinite;
   will-change: transform;
 }
 
@@ -1383,196 +1559,125 @@ html.light .msd-surface-card:hover {
   animation-play-state: paused;
 }
 
-.msd-logo-pill {
+.msd-logo-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.72rem;
-  padding: 0.72rem 1.25rem;
-  border-radius: 14px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.015) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  color: var(--fg-secondary);
-  opacity: 0.82;
+  gap: 0.65rem;
+  color: var(--fg-muted);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-apple),
-    color 0.25s ease, background-color 0.25s ease;
+  padding: 0.25rem 0;
+  transition: color 0.18s var(--ease-out);
 }
 
-.msd-logo-pill:hover {
-  opacity: 1;
+.msd-logo-item:hover {
   color: var(--fg-strong);
-  border-color: rgba(255, 255, 255, 0.22);
-  transform: translateY(-2px);
-}
-
-html.light .msd-logo-pill {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
-  border-color: rgba(0, 0, 0, 0.085);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px -16px rgba(0, 0, 0, 0.18);
-  color: #424245;
-}
-
-html.light .msd-logo-pill:hover {
-  border-color: rgba(0, 0, 0, 0.18);
-  color: #1d1d1f;
-}
-
-.msd-logo-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--fg-strong);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-html.light .msd-logo-icon {
-  background: rgba(0, 0, 0, 0.045);
-  border-color: rgba(0, 0, 0, 0.07);
-}
-
-.msd-logo-pill:hover .msd-logo-icon {
-  background: var(--accent-tint);
-  border-color: var(--accent-border);
-  color: var(--accent-text);
-}
-
-.msd-logo-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
 }
 
 .msd-logo-name {
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 650;
+  font-size: var(--text-body);
+  font-weight: 700;
   letter-spacing: -0.02em;
+  color: var(--fg-strong);
 }
 
 .msd-logo-sub {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: var(--text-sm);
   color: var(--fg-muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .msd-logo-track {
-    animation: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: auto;
-  }
-}
-
-.msd-table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  border: 1px solid var(--hairline);
-}
-
-.msd-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.87rem;
-}
-
-.msd-table th {
-  text-align: left;
-  padding: 0.9rem 1.15rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--fg-muted);
-  border-bottom: 1px solid var(--hairline);
-  white-space: nowrap;
-}
-
-.msd-table td {
-  padding: 0.85rem 1.15rem;
-  border-bottom: 1px solid var(--hairline);
-  color: var(--fg-secondary);
-  vertical-align: middle;
-}
-
-.msd-table tr:last-child td {
-  border-bottom: none;
-}
-
-.msd-chip {
+.msd-search-box {
   display: inline-flex;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  padding: 0.2rem 0.56rem;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 0.95rem;
   border-radius: 999px;
-  background: var(--bg-surface-2);
-  color: var(--fg-secondary);
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-surface);
+  min-width: 200px;
+}
+
+.msd-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fg-strong);
+  font-size: var(--text-sm);
+  width: 100%;
+}
+
+.msd-search-box input::placeholder {
+  color: var(--fg-muted);
 }
 
 /* ==========================================================================
-   Editorial Blog & Author Bylines (Apple Newsroom Cleanliness)
+   Chapter 8: Asymmetric Magazine Blog Spotlight & Blog Reader
    ========================================================================== */
-.msd-newsroom-grid {
-  margin-top: 2.5rem;
+.msd-editorial-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.msd-blog-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.msd-blog-featured {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  border-radius: var(--radius-xl);
-  background: var(--bg-surface);
-  border: 1px solid var(--hairline);
-  overflow: hidden;
+.msd-editorial-lead {
+  padding: 2.5rem 2.5rem 2.5rem 0;
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
   cursor: pointer;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: background-color 0.2s var(--ease-out);
 }
 
-.msd-blog-featured:hover {
-  border-color: var(--hairline-strong);
-  background: var(--bg-surface-hover);
+.msd-editorial-lead:hover {
+  background: var(--surface-highlight);
+}
+
+.msd-editorial-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.msd-editorial-item {
+  flex: 1;
+  padding: 2rem 0 2rem 2.25rem;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.msd-editorial-item:last-child {
+  border-bottom: none;
+}
+
+.msd-editorial-item:hover {
+  background: var(--surface-highlight);
 }
 
 .msd-author-row {
   display: flex;
   align-items: center;
-  gap: 0.62rem;
+  gap: 0.65rem;
   min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
 }
 
 .msd-author-avatar {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 999px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 650;
+  font-size: var(--text-data);
+  font-weight: 700;
   color: var(--fg-strong);
   background: var(--bg-surface-2);
   border: 1px solid var(--hairline-strong);
@@ -1582,11 +1687,11 @@ html.light .msd-logo-icon {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  line-height: 1.28;
+  line-height: 1.3;
 }
 
 .msd-author-name {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--fg-strong);
   white-space: nowrap;
@@ -1595,21 +1700,110 @@ html.light .msd-logo-icon {
 }
 
 .msd-author-role {
-  font-size: 0.72rem;
+  font-size: var(--text-sm);
   color: var(--fg-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.msd-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+/* ==========================================================================
+   Chapter 9: Editorial Research Publications List (Zero Boxed Card Grid)
+   ========================================================================== */
+.msd-pub-list {
+  border-top: 1px solid var(--hairline);
 }
 
-/* Article Reader Layout */
+.msd-pub-row {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 268px;
+  align-items: start;
+  gap: 1.25rem 2.25rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.msd-pub-venue {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-text);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.msd-pub-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.2rem;
+  padding-top: 0.1rem;
+}
+
+.msd-bib-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  padding: 0.2rem 0;
+  cursor: pointer;
+  transition: color 0.18s var(--ease-out);
+}
+
+.msd-bib-btn:hover,
+.msd-bib-btn.is-copied {
+  color: var(--accent-text);
+}
+
+/* ==========================================================================
+   Blog Index & Article Reader (Content-First Opening, 65ch Prose)
+   ========================================================================== */
+.msd-page-top {
+  padding: calc(var(--header-h) + 40px) 0 96px;
+}
+
+.msd-blog-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.msd-blog-featured:hover {
+  border-color: var(--hairline-strong);
+  background: var(--bg-surface-hover);
+}
+
+.msd-blog-list {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.msd-blog-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 1rem 2rem;
+  padding: 1.85rem 0;
+  border-bottom: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease-out);
+}
+
+.msd-blog-row:hover {
+  background: var(--surface-highlight);
+}
+
 .msd-article-layout {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
@@ -1619,7 +1813,7 @@ html.light .msd-logo-icon {
 
 .msd-toc {
   position: sticky;
-  top: calc(var(--header-h) + 32px);
+  top: calc(var(--header-h) + 28px);
   max-height: calc(100vh - 110px);
   overflow-y: auto;
 }
@@ -1633,13 +1827,13 @@ html.light .msd-logo-icon {
 
 .msd-toc-link {
   display: block;
-  padding: 0.36rem 0 0.36rem 0.9rem;
+  padding: 0.38rem 0 0.38rem 0.9rem;
   margin-left: -1px;
-  border-left: 1.5px solid transparent;
-  font-size: 0.8rem;
-  line-height: 1.4;
+  border-left: 2px solid transparent;
+  font-size: var(--text-sm);
+  line-height: 1.45;
   color: var(--fg-muted);
-  transition: color 0.16s ease, border-color 0.16s ease;
+  transition: color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
 }
 
 .msd-toc-link:hover {
@@ -1654,29 +1848,28 @@ html.light .msd-logo-icon {
 
 .msd-toc-link.is-sub {
   padding-left: 1.45rem;
-  font-size: 0.75rem;
 }
 
-/* Crisp Editorial Prose */
+/* Consistent body scale across all prose paragraphs & lists (<= 65ch) */
 .msd-prose {
-  font-size: 1.05rem;
-  line-height: 1.78;
+  font-size: var(--text-body);
+  line-height: 1.75;
   color: var(--fg-secondary);
   width: 100%;
-  max-width: 740px;
+  max-width: 65ch;
   min-width: 0;
   overflow-wrap: break-word;
 }
 
 .msd-prose h2 {
-  margin: 2.8rem 0 1rem;
+  margin: 2.75rem 0 1rem;
   padding-top: 1.5rem;
-  font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: var(--text-heading);
   font-weight: 700;
   letter-spacing: -0.03em;
+  line-height: 1.2;
   color: var(--fg-strong);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 88px;
   border-top: 1px solid var(--hairline);
 }
 
@@ -1687,13 +1880,11 @@ html.light .msd-logo-icon {
 }
 
 .msd-prose h3 {
-  margin: 1.9rem 0 0.7rem;
-  font-family: var(--font-display);
-  font-size: 1.24rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  margin: 1.85rem 0 0.65rem;
+  font-size: var(--text-body);
+  font-weight: 700;
   color: var(--fg-strong);
-  scroll-margin-top: 84px;
+  scroll-margin-top: 88px;
 }
 
 .msd-prose p {
@@ -1717,6 +1908,7 @@ html.light .msd-logo-icon {
 .msd-prose ol {
   margin: 0 0 1.25rem;
   padding-left: 1.4rem;
+  font-size: var(--text-body);
 }
 
 .msd-prose li {
@@ -1725,32 +1917,36 @@ html.light .msd-logo-icon {
 
 .msd-prose code:not(pre code) {
   font-family: var(--font-mono);
-  font-size: 0.85em;
-  padding: 0.14rem 0.42rem;
+  font-size: 0.88em;
+  padding: 0.14rem 0.4rem;
   border-radius: 6px;
   background: var(--bg-surface-2);
   color: var(--fg-strong);
 }
 
 .msd-prose pre {
-  margin: 1.35rem 0 1.65rem;
+  margin: 1.4rem 0 1.7rem;
   padding: 1.15rem 1.25rem;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   background: var(--bg-code);
   max-width: 100%;
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: var(--text-data);
   line-height: 1.65;
-  color: #e5e5ea;
+  color: #e2e5ec;
+}
+
+html.light .msd-prose pre {
+  border-color: rgba(0, 0, 0, 0.09);
+  color: #1d1d1f;
 }
 
 .msd-prose blockquote {
   margin: 1.6rem 0;
-  padding: 1rem 1.3rem;
+  padding: 1rem 1.35rem;
   border-left: 2px solid var(--accent-text);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--bg-surface);
   color: var(--fg);
 }
@@ -1764,20 +1960,19 @@ html.light .msd-logo-icon {
   max-width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
-  font-size: 0.88rem;
+  font-size: var(--text-data);
   display: block;
   overflow-x: auto;
 }
 
 .msd-prose th,
 .msd-prose td {
-  padding: 0.72rem 0.95rem;
+  padding: 0.72rem 0.9rem;
   border-bottom: 1px solid var(--hairline);
   text-align: left;
 }
 
 .msd-prose th {
-  font-size: 0.76rem;
   font-weight: 600;
   color: var(--fg-strong);
   background: var(--bg-surface);
@@ -1791,35 +1986,141 @@ html.light .msd-logo-icon {
   padding: 0.65rem;
 }
 
+.msd-prev-next {
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 65ch;
+}
+
+.msd-prev-next-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+
+.msd-prev-next-btn:hover {
+  border-color: var(--hairline-strong);
+  background: var(--bg-surface-hover);
+}
+
+.msd-prev-next-btn.is-next {
+  text-align: right;
+}
+
 /* Syntax Highlighting (Restrained Monochrome + Warm Accent) */
 .hljs-keyword,
 .hljs-selector-tag {
-  color: #ff6961;
+  color: #ff6b6f;
 }
 .hljs-string,
 .hljs-doctag {
-  color: #98c379;
+  color: #8fd18b;
 }
 .hljs-number,
 .hljs-literal,
 .hljs-variable {
-  color: #64d2ff;
+  color: #79c7ff;
 }
 .hljs-title,
 .hljs-built_in {
-  color: #bf9aff;
+  color: #f3c26b;
 }
 .hljs-comment {
-  color: #6e6e73;
+  color: #7c8596;
   font-style: italic;
 }
 .hljs-attr,
 .hljs-params {
-  color: #ffd60a;
+  color: #f6d57a;
+}
+
+html.light .hljs-keyword,
+html.light .hljs-selector-tag {
+  color: #c91a21;
+}
+html.light .hljs-string,
+html.light .hljs-doctag {
+  color: #1a7f37;
+}
+html.light .hljs-number,
+html.light .hljs-literal,
+html.light .hljs-variable {
+  color: #0550ae;
+}
+html.light .hljs-title,
+html.light .hljs-built_in {
+  color: #953800;
+}
+html.light .hljs-comment {
+  color: #6e7781;
+}
+html.light .hljs-attr,
+html.light .hljs-params {
+  color: #9a6700;
 }
 
 /* ==========================================================================
-   Footer (Apple Quiet Precision)
+   Desktop Bilingual Height Stability (Zero Layout Shift on EN <-> ZH Toggle)
+   ========================================================================== */
+@media (min-width: 1025px) {
+  .msd-h1-tagline {
+    min-height: 3.15rem;
+    line-height: 3.15rem;
+  }
+  .msd-hero-sub {
+    min-height: 3.35rem;
+  }
+  .msd-metric-card {
+    min-height: 224px;
+  }
+  .msd-section-head {
+    min-height: 98px;
+  }
+  .msd-section-head .msd-h2 {
+    line-height: 1.2;
+    min-height: 3rem;
+  }
+  .msd-section-head .msd-section-sub {
+    min-height: 3.2rem;
+  }
+  .msd-arch-panel.is-span-7,
+  .msd-arch-panel.is-span-5 {
+    min-height: 420px;
+  }
+  .msd-arch-panel.is-span-5-left,
+  .msd-arch-panel.is-span-7-right {
+    min-height: 492px;
+  }
+  .msd-sister-repo {
+    min-height: 320px;
+  }
+  .msd-composer-footer {
+    min-height: 82px;
+  }
+  .msd-editorial-grid {
+    min-height: 464px;
+  }
+  .msd-editorial-item {
+    min-height: 232px;
+  }
+  .msd-footer-grid > div:first-child .msd-meta-line {
+    min-height: 2.8rem;
+  }
+}
+
+/* ==========================================================================
+   Footer
    ========================================================================== */
 .msd-footer {
   border-top: 1px solid var(--hairline);
@@ -1835,8 +2136,8 @@ html.light .msd-logo-icon {
 
 .msd-footer-col h4 {
   margin: 0 0 0.9rem;
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--fg-strong);
 }
 
@@ -1851,14 +2152,14 @@ html.light .msd-logo-icon {
 
 .msd-footer-col a,
 .msd-footer-col button {
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   color: var(--fg-muted);
   background: none;
   border: none;
   padding: 0;
   text-align: left;
   cursor: pointer;
-  transition: color 0.18s ease;
+  transition: color 0.18s var(--ease-out);
 }
 
 .msd-footer-col a:hover,
@@ -1875,7 +2176,7 @@ html.light .msd-logo-icon {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  font-size: 0.76rem;
+  font-size: var(--text-sm);
   color: var(--fg-dim);
 }
 
@@ -1883,18 +2184,55 @@ html.light .msd-logo-icon {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {
-  .msd-bento-grid,
-  .msd-newsroom-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .msd-bento-span-2 {
-    grid-column: span 1;
-  }
-  .msd-bento-split {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .msd-demo-grid {
+  .msd-metric-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .msd-arch-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .msd-arch-panel.is-span-7,
+  .msd-arch-panel.is-span-5,
+  .msd-arch-panel.is-span-5-left,
+  .msd-arch-panel.is-span-7-right {
+    grid-column: span 1;
+    padding: 1.75rem;
+  }
+  .msd-arch-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .msd-sister-repo {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+  .msd-sister-actions {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline);
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+  }
+  .msd-editorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .msd-editorial-lead {
+    padding: 2rem 0;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .msd-editorial-item {
+    padding: 1.75rem 0;
+  }
+  .msd-pub-row,
+  .msd-blog-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .msd-pub-actions {
+    justify-content: flex-start;
   }
   .msd-article-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1917,440 +2255,91 @@ html.light .msd-logo-icon {
     flex-direction: column;
     gap: 0.4rem;
   }
-  .msd-metric-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .msd-compiler-cols {
+    grid-template-columns: minmax(0, 1fr);
   }
   .msd-blog-featured,
-  .msd-blog-grid,
-  .msd-footer-grid {
+  .msd-footer-grid,
+  .msd-prev-next {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .msd-bench-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.45rem;
-  }
-  .msd-arch-flow {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .msd-chapter {
-    padding: 76px 0;
-  }
-  .msd-hero {
-    padding: 52px 0 64px;
-  }
-  .msd-demo-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .msd-compare-stage {
-    aspect-ratio: 16 / 10.5;
-  }
-  .msd-stage-badge {
-    top: 0.65rem;
-    padding: 0.24rem 0.56rem;
-    font-size: 0.65rem;
-    gap: 0.3rem;
-  }
-}
-
-/* ==========================================================================
-   Live PyPI Pill, Above-Fold KPI Row & MiniMax-H3 × FlashGen Showcase Window
-   ========================================================================== */
-.msd-pypi-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.22rem;
-  padding: 0.16rem 0.54rem;
-  border-radius: 999px;
-  font-size: 0.69rem;
-  font-weight: 600;
-  color: var(--accent-text);
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-border);
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.msd-pypi-pill:hover {
-  background: rgba(255, 69, 58, 0.18);
-  border-color: var(--accent-text);
-  transform: translateY(-1px);
-}
-
-.msd-metric-row-top {
-  margin-top: 2.35rem;
-}
-
-.msd-showcase-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 0.78rem 1.2rem;
-  border-bottom: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.02);
-}
-
-html.light .msd-showcase-bar {
-  background: rgba(0, 0, 0, 0.02);
-}
-
-.msd-h3-window {
-  background: var(--bg-surface);
-}
-
-.msd-h3-video-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--hairline);
-}
-
-.msd-h3-video-pane {
-  position: relative;
-  background: #000000;
-  aspect-ratio: 16 / 9;
-  cursor: pointer;
-}
-
-.msd-h3-video-pane video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.msd-compare-stage.is-video {
-  aspect-ratio: 1344 / 768;
-}
-
-.msd-video-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  padding: 0.72rem 1.25rem;
-  border-top: 1px solid var(--hairline);
-  background: rgba(255, 255, 255, 0.02);
-}
-
-html.light .msd-video-toolbar {
-  background: rgba(0, 0, 0, 0.02);
-}
-
-.msd-video-controls-left {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.55rem;
-  flex: 1;
-  min-width: 0;
-}
-
-.msd-video-controls-left .msd-icon-btn {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.msd-video-scrub {
-  flex: 1 1 110px;
-  min-width: 90px;
-  height: 4px;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-
-.msd-video-time {
-  font-size: 0.72rem;
-  color: var(--fg-muted);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.msd-audio-seg .msd-seg-pill {
-  padding: 0.28rem 0.68rem;
-  font-size: 0.74rem;
-}
-
-.msd-video-caption {
-  padding: 0.52rem 1.25rem;
-  font-size: 0.76rem;
-  color: var(--fg-muted);
-  border-bottom: 1px solid var(--hairline);
-  background: var(--bg-surface);
-}
-
-.msd-h3-body {
-  padding: 1.55rem 1.65rem 1.7rem;
-}
-
-.msd-h3-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.msd-h3-overview-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 1.15rem;
-}
-
-@media (max-width: 880px) {
-  .msd-h3-video-grid,
-  .msd-h3-overview-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .msd-h3-body {
-    padding: 1.15rem;
-  }
-  .msd-showcase-bar {
-    padding: 0.72rem 0.9rem;
   }
 }
 
 @media (max-width: 640px) {
+  .msd-chapter {
+    padding: 68px 0;
+  }
+  .msd-hero {
+    padding: calc(var(--header-h) + 30px) 0 56px;
+  }
+  .msd-wrap {
+    padding: 0 1.15rem;
+  }
+  .msd-proof-band {
+    padding: 36px 0;
+  }
+  .msd-metric-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .msd-arch-panel.is-span-7,
+  .msd-arch-panel.is-span-5,
+  .msd-arch-panel.is-span-5-left,
+  .msd-arch-panel.is-span-7-right {
+    padding: 1.45rem;
+  }
   .msd-segmented {
     border-radius: 16px;
     width: fit-content;
     max-width: 100%;
   }
   .msd-seg-pill {
-    padding: 0.36rem 0.72rem;
-    font-size: 0.75rem;
+    padding: 0.36rem 0.78rem;
+  }
+  .msd-sister-repo {
+    padding: 1.5rem;
   }
   .msd-code-header {
-    padding: 0.65rem 0.85rem;
+    padding: 0.68rem 0.9rem;
   }
-  .msd-video-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0.72rem 0.9rem;
+  .msd-stage-label {
+    top: 0.75rem;
   }
-  .msd-video-controls-left {
-    width: 100%;
-    flex: none;
+  .msd-stage-label.is-left {
+    left: 0.85rem;
   }
-  .msd-video-caption {
-    padding: 0.52rem 0.9rem;
+  .msd-stage-label.is-right {
+    right: 0.85rem;
   }
-  .msd-h3-video-pane .msd-stage-badge {
-    font-size: 0.66rem;
-    padding: 0.25rem 0.6rem;
-  }
-}
-
-.msd-table-compact th,
-.msd-table-compact td {
-  padding: 0.82rem 0.72rem;
-}
-
-.msd-table-compact th:first-child,
-.msd-table-compact td:first-child {
-  padding-left: 1.1rem;
-}
-
-.msd-table-compact th:last-child,
-.msd-table-compact td:last-child {
-  padding-right: 1.1rem;
 }
 
 /* ==========================================================================
-   Sister Open-Source Repository Spotlight (Ascend/FlashGen)
-   Brushed titanium + restrained warm-amber accent: harmonious with obsidian
-   while clearly distinct from MindIE SD crimson.
+   Reduced Motion Respect
    ========================================================================== */
-.msd-sister-repo {
-  margin-top: 2.25rem;
-  padding: 1.5rem 1.75rem;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background:
-    radial-gradient(460px 210px at 0% 0%, rgba(245, 158, 11, 0.085), transparent 72%),
-    var(--bg-surface);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 20px 50px -28px rgba(0, 0, 0, 0.65);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-html.light .msd-sister-repo {
-  border-color: rgba(15, 23, 42, 0.12);
-  background:
-    radial-gradient(460px 210px at 0% 0%, rgba(217, 119, 6, 0.07), transparent 72%),
-    var(--bg-surface);
-  box-shadow: 0 16px 36px -24px rgba(15, 23, 42, 0.12);
-}
-
-.msd-sister-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.15rem;
-  min-width: 0;
-  flex: 1;
-}
-
-.msd-sister-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #fbbf24;
-  background: linear-gradient(180deg, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.06) 100%);
-  border: 1px solid rgba(245, 158, 11, 0.32);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-html.light .msd-sister-icon {
-  color: #b45309;
-  background: linear-gradient(180deg, rgba(217, 119, 6, 0.14) 0%, rgba(217, 119, 6, 0.05) 100%);
-  border-color: rgba(217, 119, 6, 0.28);
-}
-
-.msd-sister-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.7rem;
-  margin-bottom: 0.45rem;
-}
-
-.msd-sister-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.18rem 0.58rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.28);
-}
-
-html.light .msd-sister-badge {
-  color: #92400e;
-  background: rgba(217, 119, 6, 0.1);
-  border-color: rgba(217, 119, 6, 0.24);
-}
-
-.msd-sister-path {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.74rem;
-  color: var(--fg-muted);
-  transition: color 0.2s ease;
-}
-
-.msd-sister-path:hover {
-  color: var(--fg-strong);
-}
-
-.msd-sister-title {
-  margin: 0;
-  font-size: 1.18rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--fg-strong);
-  letter-spacing: -0.018em;
-}
-
-.msd-sister-sub {
-  font-weight: 500;
-  color: var(--fg-secondary);
-  font-size: 0.98rem;
-}
-
-.msd-sister-desc {
-  margin: 0.45rem 0 0;
-  font-size: 0.85rem;
-  line-height: 1.58;
-  color: var(--fg-muted);
-  max-width: 720px;
-}
-
-.msd-sister-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.75rem;
-}
-
-.msd-sister-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  flex-shrink: 0;
-  min-width: 190px;
-}
-
-.msd-sister-cta-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 650;
-  color: var(--bg);
-  background: var(--fg-strong);
-  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-  white-space: nowrap;
-}
-
-.msd-sister-cta-primary:hover {
-  transform: translateY(-1px);
-  opacity: 0.9;
-}
-
-.msd-sister-cta-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.38rem;
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 550;
-  color: var(--fg-secondary);
-  background: var(--bg-surface-2);
-  border: 1px solid var(--hairline);
-  transition: border-color 0.2s ease, color 0.2s ease;
-  white-space: nowrap;
-}
-
-.msd-sister-cta-secondary:hover {
-  border-color: rgba(245, 158, 11, 0.45);
-  color: var(--fg-strong);
-}
-
-@media (max-width: 880px) {
-  .msd-sister-repo {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1.25rem;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  .msd-sister-actions {
-    flex-direction: row;
+  .msd-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .msd-logo-track {
+    animation: none;
     flex-wrap: wrap;
-    min-width: 0;
+    justify-content: center;
+    width: auto;
   }
-  .msd-sister-cta-primary,
-  .msd-sister-cta-secondary {
-    flex: 1 1 160px;
+  .msd-header,
+  .msd-btn,
+  .msd-link-action,
+  .msd-link-action svg,
+  .msd-pypi-link,
+  .msd-sister-cta,
+  .msd-metric-card,
+  .msd-arch-panel,
+  .msd-editorial-lead,
+  .msd-editorial-item {
+    transition: none;
   }
 }
